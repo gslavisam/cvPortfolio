@@ -20,6 +20,7 @@ import {
   Mail,
   ArrowRight
 } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 import Sidebar from './components/PerplexityComputer/Sidebar';
 import Timeline from './components/PerplexityComputer/Timeline';
 import ConsoleLogs from './components/PerplexityComputer/ConsoleLogs';
@@ -526,6 +527,7 @@ export default function App() {
         </footer>
 
       </div>
+      <Analytics />
     </div>
   );
 }
