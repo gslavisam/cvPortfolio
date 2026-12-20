@@ -37,7 +37,9 @@ interface CandidateMapping {
   id: string;
   sourceField: string;
   targetField: string;
-  confidenceScore: number;
+  lexicalScore: number;
+  canonicalScore: number;
+  semanticScore: number;
   matchType: string;
   canonicalConcept: string;
   transformation: string;
@@ -75,13 +77,15 @@ export default function SemantraWidget({ language }: SemantraWidgetProps) {
   const [canonicalWeight, setCanonicalWeight] = useState<number>(0.25);
   const [semanticWeight, setSemanticWeight] = useState<number>(0.40);
 
-  // Mapping candidates for Trust Layer review (Real Semantra Pipeline Snapshot)
+  // Mapping candidates for Trust Layer review (Illustrative SAP -> Canonical MDM signals)
   const [candidates, setCandidates] = useState<CandidateMapping[]>([
     {
       id: 'c1',
       sourceField: 'Source: KUNNR',
       targetField: 'customer.id',
-      confidenceScore: 86,
+      lexicalScore: 0.72,
+      canonicalScore: 0.94,
+      semanticScore: 0.91,
       matchType: 'Knowledge-backed & Canonical-backed match',
       canonicalConcept: 'Customer ID (customer.id)',
       transformation: 'direct',
@@ -93,7 +97,9 @@ export default function SemantraWidget({ language }: SemantraWidgetProps) {
       id: 'c2',
       sourceField: 'Source: NAME1',
       targetField: 'supplier.name',
-      confidenceScore: 86,
+      lexicalScore: 0.58,
+      canonicalScore: 0.88,
+      semanticScore: 0.93,
       matchType: 'Knowledge-backed & Canonical-backed match',
       canonicalConcept: 'Supplier Name (supplier.name), Vendor Name (vendor.name), Contact Name (contact.name)',
       transformation: 'direct',
@@ -105,10 +111,12 @@ export default function SemantraWidget({ language }: SemantraWidgetProps) {
       id: 'c3',
       sourceField: 'Source: LAND1',
       targetField: 'supplier.country_code',
-      confidenceScore: 81,
+      lexicalScore: 0.42,
+      canonicalScore: 0.92,
+      semanticScore: 0.84,
       matchType: 'Knowledge-backed & Canonical-backed match',
       canonicalConcept: 'Supplier Country Code (supplier.country_code), Address Country Code',
-      transformation: 'direct',
+      transformation: 'ISO-3166 lookup',
       reviewNotesSr: 'SAP dvoslovna oznaka zemlje dobavljača usaglašena sa ISO-3166 kanonskim standardom.',
       reviewNotesEn: 'SAP 2-letter country code matched with canonical ISO-3166 country standard.',
       status: 'pending'
@@ -117,12 +125,14 @@ export default function SemantraWidget({ language }: SemantraWidgetProps) {
       id: 'c4',
       sourceField: 'Source: MATNR',
       targetField: 'product.material_id',
-      confidenceScore: 92,
+      lexicalScore: 0.88,
+      canonicalScore: 0.96,
+      semanticScore: 0.92,
       matchType: 'Deterministic & Schema-backed match',
       canonicalConcept: 'Material Number (product.material_id), SKU Identifier',
       transformation: 'direct',
-      reviewNotesSr: 'SAP šifra materijala / artikla identifikovana sa 92% pouzdanosti.',
-      reviewNotesEn: 'SAP Material Master number identified with 92% deterministic confidence.',
+      reviewNotesSr: 'SAP šifra materijala / artikla identifikovana sa visokom determinističkom pouzdanošću.',
+      reviewNotesEn: 'SAP Material Master number identified with high deterministic confidence.',
       status: 'pending'
     }
   ]);
@@ -237,8 +247,8 @@ export default function SemantraWidget({ language }: SemantraWidgetProps) {
           id: 'ml-4',
           page: 2,
           paragraph: 2,
-          textSr: 'Rezultati pokazuju smanjenje stope škarta za 14.5% i produženje životnog veka alata prese za 22%. Integracija sa OneStream i Workday platformama obezbeđuje da se tehnički podaci o zastojima odmah prebace u finansijske izveštaje o operativnim troškovima.',
-          textEn: 'Results demonstrate a 14.5% reduction in scrap rates and a 22% extension in stamping die lifetime. Integrating operational telemetry with OneStream and Workday dashboards ensures downtime impacts are compiled into financial forecasts of operational costs.'
+          textSr: 'Integracija operativnih podataka sa OneStream i Workday platformama omogućava da se pokazatelji proizvodnje i zastoja pravovremeno reflektuju u finansijskom izveštavanju i planiranju operativnih troškova.',
+          textEn: 'Integrating operational data with OneStream and Workday ensures production and downtime indicators flow cleanly into financial reporting and operational cost planning.'
         }
       ]
     },
@@ -449,38 +459,66 @@ export default function SemantraWidget({ language }: SemantraWidgetProps) {
   return (
     <div className="space-y-6 max-w-4xl mx-auto font-sans">
       {/* Introduction Context Card */}
-      <div className="p-6 rounded-2xl bg-gradient-to-br from-[#10b981]/5 to-transparent border border-[#10b981]/15 shadow-2xl space-y-4">
-        <div className="flex items-center justify-between">
+      <div className="p-6 rounded-2xl bg-gradient-to-br from-[#10b981]/5 to-transparent border border-[#10b981]/20 shadow-2xl space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <span className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
-              <Search className="w-6 h-6 animate-pulse" />
+              <Search className="w-6 h-6" />
             </span>
             <div>
               <h2 className="text-xl font-bold text-white tracking-tight font-sans">
-                Semantra Multi-Model Semantic Search Engine
+                Semantra V1.3 — Semantic Integration Workbench
               </h2>
-              <p className="text-xs text-emerald-400 font-mono font-semibold uppercase tracking-wider flex items-center gap-1.5">
-                <span>GITHUB OPEN SOURCE PROJECT BY GSLAVISAM</span>
+              <p className="text-xs text-emerald-400 font-mono font-semibold uppercase tracking-wider flex flex-wrap items-center gap-1.5">
+                <span>{language === 'sr' ? 'GLAVNI PROJEKAT · GSLAVISAM' : 'FLAGSHIP PROJECT · GSLAVISAM'}</span>
                 <span className="w-1 h-1 rounded-full bg-emerald-400"></span>
-                <span>FORK & CONTRIBUTIONS</span>
+                <span>DATA MIGRATION ACCELERATOR</span>
               </p>
             </div>
           </div>
-          <a 
-            href="https://github.com/gslavisam/semantra" 
-            target="_blank" 
-            referrerPolicy="no-referrer"
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-xs text-gray-400 hover:text-white transition-colors"
-          >
-            <span>GitHub Repo</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href="https://github.com/gslavisam/Semantra"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-300 hover:text-white transition-colors"
+            >
+              <span>Semantra (Python)</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="https://github.com/gslavisam/semantra_ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-300 hover:text-white transition-colors"
+            >
+              <span>semantra_ai (Web)</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
         </div>
         <p className="text-sm text-gray-300 font-sans leading-relaxed">
           {language === 'sr'
-            ? 'Semantra je open-source CLI i Web alat za lokalnu semantičku pretragu dokumenata (PDF, TXT, HTML) bez slanja privatnih podataka na spoljne servere. Koristi najmodernije embeding modele. U ovom interaktivnom simulatoru možete iskusiti Semantra web interfejs nad Slavišinim realnim projektnim dokumentima.'
-            : 'Semantra is a high-speed open-source CLI & Web-GUI tool for offline semantic document search (PDF, TXT, HTML), ensuring strict data privacy by keeping embeddings localized. This live dashboard simulates Semantra’s actual web application running search queries over Slavisa’s enterprise document database.'}
+            ? 'Semantra je akcelerator za migraciju podataka i deterministički orijentisana radna okolina za proverljivo, merljivo semantičko mapiranje izvornih i ciljnih šema. Podržava režime Standard Integration i Contract Reverse Engineering, 6-step pipeline sa Human-in-the-Loop pregledom i generisanje SQL / dbt / PySpark transformacionog koda.'
+            : 'Semantra is a data migration accelerator and deterministic-first semantic integration workbench for explainable, measurable mapping between source and target schemas. It covers Standard Integration and Contract Reverse Engineering modes, a 6-step pipeline with Human-in-the-Loop Trust Review, and SQL / dbt / PySpark transformation code output.'}
         </p>
+
+        {/* Real Workbench Snapshot */}
+        <div className="rounded-xl overflow-hidden border border-white/10 bg-black">
+          <img
+            src="/assets/aistudio/image_d568e10d.png"
+            alt="Semantra V1.3 Workbench screenshot"
+            className="w-full h-auto object-cover"
+          />
+          <div className="px-3 py-2 bg-black/80 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-gray-400">
+            <span>
+              {language === 'sr'
+                ? 'Stvarni snimak: Semantra V1.3 Workbench (Ingest Setup, Trust Review, Active Decisions, Code Output, BA Report, HITL Execution)'
+                : 'Actual snapshot: Semantra V1.3 Workbench (Ingest Setup, Trust Review, Active Decisions, Code Output, BA Report, HITL Execution)'}
+            </span>
+            <span className="text-emerald-400">SAP Calibrated Profile</span>
+          </div>
+        </div>
       </div>
 
       {/* Navigation Tabs Header */}
@@ -684,13 +722,20 @@ export default function SemantraWidget({ language }: SemantraWidgetProps) {
               </button>
             </div>
 
-            {/* Candidates List - Matching Screenshot Design */}
+            {/* Candidates List - Weighted Per-Signal Scoring */}
             <div className="space-y-4">
               {candidates.map((cand) => {
-                // Compute combined score dynamically from live sliders
+                // Compute true weighted score from per-candidate signal scores
                 const totalW = lexicalWeight + canonicalWeight + semanticWeight;
-                const dynamicPct = Math.min(99, Math.round((cand.confidenceScore * (semanticWeight + canonicalWeight * 0.8 + lexicalWeight * 0.8) / (totalW || 1))));
+                const combined =
+                  (cand.lexicalScore * lexicalWeight +
+                    cand.canonicalScore * canonicalWeight +
+                    cand.semanticScore * semanticWeight) /
+                  (totalW || 1);
+                const dynamicPct = Math.round(combined * 100);
                 const scoreDisplay = `${dynamicPct}%`;
+                const isAuto = combined >= 0.85;
+                const isAmbiguous = combined >= 0.55 && combined < 0.85;
 
                 return (
                   <div
@@ -715,15 +760,36 @@ export default function SemantraWidget({ language }: SemantraWidgetProps) {
 
                       {/* Confidence Score & Bar */}
                       <div className="md:col-span-3 flex flex-col justify-center items-end space-y-1">
-                        <span className="text-[10px] uppercase font-mono text-gray-400">Confidence</span>
+                        <span className="text-[10px] uppercase font-mono text-gray-400">
+                          {isAuto
+                            ? language === 'sr' ? 'Visoka pouzdanost' : 'High confidence'
+                            : isAmbiguous
+                            ? 'Ambiguity Band'
+                            : language === 'sr' ? 'Ispod praga' : 'Below threshold'}
+                        </span>
                         <span className="text-xl font-mono font-extrabold text-white">{scoreDisplay}</span>
                         <div className="w-full bg-gray-800 h-1.5 rounded-full overflow-hidden">
                           <div
-                            className="bg-blue-500 h-full rounded-full transition-all duration-300"
+                            className={`h-full rounded-full transition-all duration-300 ${
+                              isAuto ? 'bg-emerald-500' : isAmbiguous ? 'bg-amber-400' : 'bg-rose-500'
+                            }`}
                             style={{ width: scoreDisplay }}
                           />
                         </div>
                       </div>
+                    </div>
+
+                    {/* Per-signal breakdown badges */}
+                    <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono">
+                      <span className="px-2 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/20 text-indigo-300">
+                        Lexical: {Math.round(cand.lexicalScore * 100)}%
+                      </span>
+                      <span className="px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/20 text-cyan-300">
+                        Canonical: {Math.round(cand.canonicalScore * 100)}%
+                      </span>
+                      <span className="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-300">
+                        Semantic: {Math.round(cand.semanticScore * 100)}%
+                      </span>
                     </div>
 
                     {/* Metadata Items */}

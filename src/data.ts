@@ -3,40 +3,77 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Project, SystemProfile, TimelineStep } from './types';
+import { ExperienceItem, Project, ShowcaseProject, SystemProfile, TimelineStep } from './types';
 
 export const systemProfile: SystemProfile = {
   name: 'Slaviša Milinković',
   email: 'smilinkovic@outlook.com',
+  secondaryEmail: 'gslavisam@gmail.com',
+  phone: '+381 64 848 3777',
   location: 'Beograd, Srbija',
-  title: 'Bridge between Enterprise Business Logic & Explainable AI Systems — Senior IT PM / Business Analyst specializing in Data Architecture, MDM, and Controlled AI Integration',
-  bio: 'Preko 25 godina iskustva u analizi, integraciji i modeliranju Enterprise i Data sistema (ERP, MES, DWH, MDM, Explainable AI).',
-  fullBio: 'Senior poslovni analitičar, IT PM i arhitekta sa više od 25 godina iskustva u konfiguraciji, implementaciji i optimizaciji Enterprise aplikativnih rešenja (ERP, MES, DWH, MDM). Dokazani ekspert za premošćavanje jaza između kompleksne poslovne logike i pouzdanih, kontrolisanih AI sistema, upravljanje celokupnim životnim ciklusom softvera (SAP, Workday, OneStream, Odoo), te vođenje projekata u automobilskoj industriji, bankarstvu i državnoj upravi.',
+  locationEn: 'Belgrade, Serbia',
+  linkedinUrl: 'https://www.linkedin.com/in/smilinkovic/',
+  githubUrl: 'https://github.com/gslavisam',
+  cvPdfUrl: '/assets/aistudio/cv_Slavisa_Milinkovic_BA_AI_dbb22594.pdf',
+  title: 'Senior Business Analyst | AI Solutions & PMO Automation',
+  titleSr: 'Senior poslovni analitičar | AI rešenja i automatizacija PMO procesa',
+  titleEn: 'Senior Business Analyst | AI Solutions & PMO Automation',
+  bio: 'Preko 25 godina iskustva u konfiguraciji, implementaciji i optimizaciji enterprise sistema (ERP, MES, DWH), arhitekturi podataka i kontrolisanim, proverljivim AI tokovima rada.',
+  bioEn: 'Over 25 years of experience configuring, implementing, and optimizing enterprise applications (ERP, MES, DWH), data architecture, and human-governed, deterministic-first AI workflows.',
+  fullBio: 'Senior poslovni analitičar i IT specijalista sa više od 25 godina iskustva u konfiguraciji, implementaciji i optimizaciji enterprise aplikativnih rešenja (ERP, MES, DWH). Spaja duboko poznavanje poslovnih procesa i PMO-a sa praktičnim inženjeringom AI rešenja: vodi dizajn determinističkih, ljudski kontrolisanih AI tokova za inženjering zahteva i automatizaciju PMO-a u Magni i učestvuje u razvoju proizvoda Semantra za semantičko mapiranje podataka.',
+  fullBioEn: 'Senior Business Analyst with 25+ years of experience in the configuration, implementation, and optimization of enterprise applications (ERP, MES, DWH). Combines deep business-process and PMO expertise with hands-on AI solution engineering: leads the design of human-governed, deterministic-first AI workflows for requirements engineering and PMO automation at Magna, and co-builds Semantra, a semantic data-mapping product.',
   skills: [
     {
-      category: 'Strategic & Delivery Leadership',
+      category: 'Strategic, Business Analysis & Delivery',
+      categorySr: 'Strateške veštine, poslovna analiza i upravljanje isporukom',
+      subtitleSr: 'PMO automatizacija, zahtevi, enterprise i data upravljanje',
+      subtitleEn: 'PMO automation, requirements, enterprise & data governance',
       list: [
-        'IT Project Management (End-to-End)',
-        'Business Analysis & Requirements',
-        'System Integration Architecture',
-        'MDM & Data Governance',
-        'COBIT & ITIL Frameworks',
+        'Enterprise Architecture',
+        'Data Architecture',
+        'Requirements Engineering (IEEE 29148)',
+        'Requirements Traceability & SoR',
+        'PMO Automation & RAG Reporting',
+        'MDM & Canonical Data Models',
+        'COBIT / ITIL / ISO 27000',
+        'SAP',
+        'Workday',
+        'OneStream',
+        'Odoo ERP',
+        'Jira & Confluence',
         'Agile / Scrum / Kanban',
-        'Stakeholder & Vendor Management',
-        'UML Modeling & DDD'
+        'UML / BPMN 2.0 / DDD',
+        'Spec Driven Development'
       ]
     },
     {
-      category: 'Technical & AI Architecture (Hands-on)',
+      category: 'Data, AI & Solution Engineering (Hands-on)',
+      categorySr: 'Podaci, AI i praktičan razvoj rešenja',
+      subtitleSr: 'DWH modeliranje, kontrolisani AI agenti i razvoj aplikacija',
+      subtitleEn: 'DWH modeling, governed AI agents & full-stack solution development',
       list: [
-        'Multi-Signal Candidate Scoring',
-        'Ambiguity Band AI Filtering',
-        'SLM Fine-Tuning (LoRA / PEFT)',
-        'Databricks & PySpark (Big Data)',
-        'Data Vault 2.0 & DWH Schemas',
-        'Python & Pandas Data Profiling',
-        'Advanced SQL (Oracle, Postgres, Synapse)',
-        'Agentic Workflows (MCP, LangChain)'
+        'DWH Architecture',
+        'Data Vault 2.0',
+        'Star Schema & Snowflake Schema',
+        'Databricks',
+        'PySpark',
+        'dbt',
+        'Azure Data Factory & Synapse',
+        'Advanced SQL',
+        'Oracle / PostgreSQL / MS SQL Server',
+        'Talend / SSIS / Kettle',
+        'Power BI / DAX / QlikView',
+        'Python',
+        'FastAPI / SQLAlchemy / Pydantic v2',
+        'React / TypeScript / Streamlit',
+        'pgvector / SQLite',
+        'LangChain / LangGraph / CrewAI',
+        'Deterministic-First AI & HITL',
+        'Semantic & Schema Mapping',
+        'Citation Grounding & Structured Outputs',
+        'SLM Fine-Tuning (PEFT / LoRA)',
+        'GitHub Copilot / Copilot Studio',
+        'AutoGluon / TimeGPT / scikit-learn'
       ]
     }
   ]
@@ -45,166 +82,541 @@ export const systemProfile: SystemProfile = {
 export const projects: Project[] = [
   {
     id: 'magna',
-    title: 'Magna Systems & ML Optimization',
+    title: 'Magna Systems, DWH & AI PMO Automation',
     company: 'Magna International',
     role: 'Senior Business Analyst',
     period: '2021 - Danas',
-    description: 'Dizajn arhitekture podataka, DWH integracije (Databricks, Azure Synapse), Workday i OneStream platforme, te ML modeli u proizvodnji.',
-    longDescription: 'Na poziciji Senior poslovnog analitičara u kompaniji Magna vodim analizu poslovnih potreba za kompleksna softverska rešenja. Dizajniram strategije integracije podataka i data warehousing (implementacija Databricks i Azure Synapse okruženja, modeliranje Star Schema prezentacionih struktura), vodim integracije platformi Workday i OneStream, i pružam naprednu tehničku podršku za SAP ekstrakciju podataka. Takođe podržavam ML projekte u proizvodnji, implementirajući algoritme (KNN, Random Forest, neuronske mreže) na Databricks klasterima radi optimizacije industrijskih procesa.',
-    techStack: ['DWH', 'Databricks (PySpark)', 'Star Schema', 'Workday', 'OneStream', 'SAP Data Extraction', 'Python', 'Azure Synapse', 'Random Forest', 'Neural Networks', 'ETL Pipelines'],
+    description: 'Enterprise integracije (SAP, Workday, OneStream), DWH arhitektura (Databricks, Azure Synapse) i ljudski kontrolisana AI/PMO automatizacija.',
+    longDescription: 'Na poziciji Senior poslovnog analitičara u kompaniji Magna vodim analizu poslovnih zahteva za kompleksna softverska rešenja, dizajniram strategije integracije podataka i DWH arhitekturu (Databricks, Azure Synapse, Star Schema), vodim integracije platformi Workday i OneStream i podržavam SAP ekstrakciju podataka. U okviru OKR inicijative za AI PMO slučajeve upotrebe vodio sam dizajn i izradu BA AI Workbench i AI UC PMO alata sa determinističkim, ljudski kontrolisanim AI tokovima. Podržavao sam i ML projekte u proizvodnji (KNN, Random Forest, K-means, regresija, neuronske mreže — obuka).',
+    techStack: ['Enterprise Architecture', 'Data Architecture', 'DWH', 'Databricks', 'PySpark', 'Star Schema', 'Azure Synapse', 'SAP', 'Workday', 'OneStream', 'Python', 'FastAPI', 'LangGraph', 'pgvector', 'React', 'TypeScript'],
     metrics: [
-      { label: 'Integrisani sistemi', value: 'Workday & OneStream', icon: 'Settings' },
-      { label: 'Analiza podataka', value: 'Databricks DWH', icon: 'Database' },
-      { label: 'Mašinsko učenje', value: 'KNN & Random Forest', icon: 'Cpu' }
+      { label: 'Integrisani sistemi', value: 'SAP, Workday & OneStream', icon: 'Settings' },
+      { label: 'AI PMO primena', value: '104 zahteva / 14 konflikata', icon: 'Cpu' },
+      { label: 'Data & Analitika', value: 'Databricks & Azure Synapse', icon: 'Database' }
     ],
-    accentColor: '#6366f1' // indigo-500
+    accentColor: '#6366f1'
   },
   {
     id: 'enterprise_dwh',
-    title: 'S-TIM ICT & MD&Profy EA/DA',
+    title: 'MD&Profy EA/DA & S-TIM ICT DWH / Odoo',
     company: 'MD&Profy / S-TIM ICT',
-    role: 'IT Consultant & Enterprise Architect',
+    role: 'IT PM, EA/DA Architect & Strategic Advisor',
     period: '2012 - 2022',
-    description: 'Upravljanje IT transformacijama, EA arhitektura i planiranje za SMATSA-u, dizajn DWH rešenja (Star Schema, Data Vault, Snowflake Schema) i Odoo ERP.',
-    longDescription: 'Kao IT konsultant i arhitekt preduzeća, vodio sam end-to-end IT transformacije, projektovao sisteme za planiranje i budžetiranje, te dizajnirao moderne analitičke platforme. Za SMATSA-u sam vodio projekat arhitekture preduzeća (EA) i projektovao sisteme za planiranje i budžetiranje uz reverzni inženjering nasleđenih procesa. Projektovao sam DWH sisteme koristeći dimenzionalno modeliranje (Star Schema, Snowflake Schema) i napredne metodologije poput Data Vault 2.0 (Hub-ovi, Linkovi, Sateliti) za robustnu integraciju podataka kod drugih enterprise klijenata. Pružao sam strateško savetovanje (UNDP, Beohemija, Carnex, poreska policija) i vodio implementaciju Odoo ERP platforme.',
-    techStack: ['Enterprise Architecture', 'Planning & Budgeting', 'DWH', 'Star Schema', 'Data Vault 2.0', 'Snowflake Schema', 'Databricks (PySpark)', 'Python', 'Odoo ERP', 'UML Modeling', 'PostgreSQL / Oracle', 'Talend / SSIS', 'COBIT / ITIL', 'ISO 27000'],
+    description: 'EA i sistem planiranja za SMATSA-u, EA/DA arhitektura za SAP AG i banke, DWH tokovi (20M+ redova), Star/Snowflake Schema, Data Vault 2.0 i Odoo ERP.',
+    longDescription: 'U MD&Profy-ju sam za SMATSA-u vodio poslovnu i sistemsku analizu za velike sisteme planiranja, budžetiranja i upravljanja imovinom (Enterprise Architecture i reverzni inženjering procesa, bez DWH-a), dok sam za međunarodne klijente (SAP AG, ING Bank, AKBank, KKB, AHB) dizajnirao Enterprise i Data Architecture i unapređivao COBIT zrelost. Kroz S-TIM ICT sam vodio ERP/WMS/Odoo implementacije, gradio DWH ulazne tokove za fajlove od 20M+ redova (Data Martovi, Power BI, QlikView, Pentaho), radio ETL integracije (Informix, Oracle, MS SQL, PostgreSQL preko Talend, Kettle i SSIS) i savetovao UNDP i javni sektor.',
+    techStack: ['Enterprise Architecture', 'Data Architecture', 'Planning & Budgeting', 'DWH', 'Star Schema', 'Snowflake Schema', 'Data Vault 2.0', 'Odoo ERP', 'UML / BPMN', 'Oracle / PostgreSQL', 'Talend / SSIS / Kettle', 'COBIT / ITIL', 'ISO 27000'],
     metrics: [
-      { label: 'DWH modeliranje', value: 'Star Schema & Data Vault', icon: 'Database' },
-      { label: 'Strateško savetovanje', value: 'UNDP & Javna uprava', icon: 'GraduationCap' },
-      { label: 'Implementirani ERP', value: 'Odoo & WMS', icon: 'Settings' }
+      { label: 'DWH obrada (S-TIM ICT)', value: '20M+ redova', icon: 'Database' },
+      { label: 'EA & BA (SMATSA)', value: 'Planiranje & Imovina', icon: 'GraduationCap' },
+      { label: 'ERP & Savetovanje', value: 'Odoo, WMS & UNDP', icon: 'Settings' }
     ],
-    accentColor: '#22d3ee' // cyan-400
+    accentColor: '#22d3ee'
   },
   {
     id: 'semantra',
-    title: 'Semantra Multi-model Semantic Search',
-    company: 'GitHub Open Source / gslavisam',
-    role: 'Open-Source Creator & Maintainer',
-    period: '2023 - Danas',
-    description: 'Lokalna semantička pretraga PDF-ova i dokumenata visoke privatnosti pomoću embedding modela.',
-    longDescription: 'Semantra je napredni alat za semantičku pretragu nad velikim bazama dokumenata (PDF, TXT, HTML) lokalno, osiguravajući privatnost podataka. Koristi embeddinge iz modela kao što su BGE i MiniLM na klijent-pogonu ili OpenAI API na cloud-pogonu kako bi korisnici pretraživali koncepte i smisao, a ne samo ključne reči.',
-    techStack: ['Python', 'HuggingFace Transformers', 'FastAPI', 'React', 'Vector Embeddings', 'Cosine Similarity', 'ChromaDB / PGVector'],
+    title: 'Semantra — Semantic Schema Mapping & Trust Layer',
+    company: 'Product Initiative (gslavisam / Semantra)',
+    role: 'Co-builder & Technical Product Contributor',
+    period: 'Aktivno',
+    description: 'Akcelerator migracije podataka za proverljivo, merljivo semantičko mapiranje izvornih i ciljnih šema uz kanonske modele i ljudsku kontrolu.',
+    longDescription: 'Semantra je deterministički orijentisana radna okolina za semantičku integraciju i upravljanje podacima (V1.3 Workbench). Uključuje dva režima rada (Standard Integration za tabelarne šeme i Contract Reverse Engineering), više-signalno ocenjivanje kandidata, Trust Review sa ljudskom verifikacijom (Human-in-the-Loop), automatsko generisanje transformacionog koda (SQL, dbt, PySpark) i specijalizovane studije arhitekture (Schema Drift, Type Coercion, Entity Resolution, Transactional Outbox, Multi-Protocol, MCP Gateway).',
+    techStack: ['Python', 'FastAPI', 'Pydantic', 'Streamlit', 'React', 'TypeScript', 'Canonical Data Models', 'Multi-Signal Scoring', 'HITL', 'dbt', 'PySpark', 'SQL'],
     metrics: [
-      { label: 'GitHub Zvezdice', value: '1.2k+ Stars', icon: 'Star' },
-      { label: 'Brzina upita', value: '< 50ms pretraga', icon: 'Zap' },
-      { label: 'Podržani Formati', value: 'PDF, TXT, HTML, DOCX', icon: 'FileText' }
+      { label: 'Režimi rada', value: 'Standard & Contract RE', icon: 'Star' },
+      { label: 'Pipeline', value: '6 koraka sa HITL', icon: 'Zap' },
+      { label: 'Generisan kod', value: 'SQL, dbt, PySpark', icon: 'FileText' }
     ],
-    accentColor: '#10b981' // emerald-500
+    accentColor: '#10b981'
+  }
+];
+
+export const showcaseProjects: ShowcaseProject[] = [
+  {
+    id: 'semantra',
+    rank: 1,
+    tier: 'flagship',
+    title: 'Semantra',
+    subtitleSr: 'Glavni projekat · Semantic Schema Mapping & Governance',
+    subtitleEn: 'Flagship · Semantic Schema Mapping & Governance',
+    descriptionSr: 'Akcelerator za migraciju podataka i proverljivo, merljivo semantičko mapiranje između izvornih i ciljnih šema. V1.3 Workbench nudi standardnu integraciju, reverzni inženjering ugovora, Trust Review sa ljudskom kontrolom, SAP kalibrisan profil i automatsko generisanje transformacionog koda.',
+    descriptionEn: 'Data migration accelerator for explainable, measurable semantic mapping between source and target schemas. V1.3 Workbench covers standard schema integration, contract reverse engineering, HITL Trust Review, SAP calibrated scoring profile, and automated transformation code output.',
+    tech: ['Python', 'FastAPI', 'Pydantic', 'Streamlit', 'TypeScript', 'React', 'Canonical Models', 'HITL'],
+    language: 'Python / TypeScript',
+    githubUrl: 'https://github.com/gslavisam/Semantra',
+    secondaryGithubUrl: 'https://github.com/gslavisam/semantra_ai',
+    secondaryGithubLabel: 'semantra_ai',
+    screenshotUrl: '/assets/aistudio/image_d568e10d.png',
+    accent: 'emerald',
+    highlightsSr: [
+      '6-step pipeline: Ingest Setup → Trust Review → Active Decisions → Code Output → BA Report → HITL Execution',
+      'Architecture Studios: Schema Drift, Type Coercion, Entity Resolution, Transactional Outbox, Multi-Protocol, MCP Gateway',
+      'Režimi: Source-to-Target Schema Match i Source-to-Concept (Concept-First)'
+    ],
+    highlightsEn: [
+      '6-step pipeline: Ingest Setup → Trust Review → Active Decisions → Code Output → BA Report → HITL Execution',
+      'Architecture Studios: Schema Drift, Type Coercion, Entity Resolution, Transactional Outbox, Multi-Protocol, MCP Gateway',
+      'Modes: Source-to-Target Schema Match and Source-to-Concept (Concept-First)'
+    ]
+  },
+  {
+    id: 'market-pulse',
+    rank: 2,
+    tier: 'flagship',
+    title: 'Market Pulse (f_crypto_pulse_ai & f_trade_ovw)',
+    subtitleSr: 'Tržišna analitika · Multi-Asset Signal & Forecast Platforma',
+    subtitleEn: 'Market Analytics · Multi-Asset Signals & Trend Forecasting',
+    descriptionSr: 'Kombinovani ekosistem za praćenje i analizu tržišta: Python platforma za više klasa imovine sa cenama uživo, tehničkim indikatorima, AI analizom i 7-dnevnim prognozama (f_crypto_pulse_ai), uz živi web kontrolni panel sa automatizovanom analizom signala (f_trade_ovw).',
+    descriptionEn: 'Multi-asset market analytics platform with live prices, technical indicators, AI-powered analysis, and 7-day forecasts (f_crypto_pulse_ai in Python), paired with a live TypeScript dashboard for automated signal analysis and trend forecasting (f_trade_ovw).',
+    tech: ['Python', 'TypeScript', 'Technical Indicators', 'Signal Analysis', 'AI Forecasting', 'Vercel'],
+    language: 'Python / TypeScript',
+    githubUrl: 'https://github.com/gslavisam/f_crypto_pulse_ai',
+    secondaryGithubUrl: 'https://github.com/gslavisam/f_trade_ovw',
+    secondaryGithubLabel: 'f_trade_ovw',
+    liveUrl: 'https://ftradeovw.vercel.app',
+    accent: 'cyan',
+    highlightsSr: [
+      'Cene uživo, tehnički indikatori i automatizovana analiza signala',
+      'AI procene i 7-dnevne prognoze trendova + dokumentacija za paper trading'
+    ],
+    highlightsEn: [
+      'Live prices, technical indicators, and automated signal analysis',
+      'AI-powered insights, 7-day trend forecasts, and paper-trading documentation'
+    ]
+  },
+  {
+    id: 'sah',
+    rank: 3,
+    tier: 'featured',
+    title: 'Šah',
+    subtitleSr: 'Interaktivna šahovska aplikacija',
+    subtitleEn: 'Interactive Chess Web App',
+    descriptionSr: 'Web aplikacija za igranje i analizu šaha sa Stockfish integracijom i multi-provider AI fallback mehanizmom za komentare i pomoć tokom partije.',
+    descriptionEn: 'Interactive chess web application integrating Stockfish analysis with multi-provider AI fallback support.',
+    tech: ['TypeScript', 'Stockfish', 'Multi-Provider AI', 'Vercel'],
+    language: 'TypeScript',
+    githubUrl: 'https://github.com/gslavisam/sah',
+    liveUrl: 'https://sah-eta.vercel.app',
+    accent: 'indigo'
+  },
+  {
+    id: 'srbnews',
+    rank: 4,
+    tier: 'featured',
+    title: 'SerbianNews (srbnews)',
+    subtitleSr: 'RSS agregator srpskih novinskih agencija',
+    subtitleEn: 'RSS Aggregator for Serbian News Agencies',
+    descriptionSr: 'Agregacija RSS vesti srpskih novinskih agencija na jednom mestu, obogaćena podrškom za AI obradu (uključujući NVIDIA NIM provajdera).',
+    descriptionEn: 'Fast RSS news aggregator covering Serbian news agencies, enhanced with AI provider support (including NVIDIA NIM).',
+    tech: ['TypeScript', 'RSS', 'NVIDIA NIM AI', 'Vercel'],
+    language: 'TypeScript',
+    githubUrl: 'https://github.com/gslavisam/srbnews',
+    liveUrl: 'https://srbnews.vercel.app',
+    accent: 'amber'
+  },
+  {
+    id: 'nutriapp',
+    rank: 5,
+    tier: 'featured',
+    title: 'NutriApp',
+    subtitleSr: 'Pametni planer ishrane i asistent za recepte',
+    subtitleEn: 'Smart Dietary Planner & Recipe Assistant',
+    descriptionSr: 'Inteligentni planer ishrane i personalizovani asistent za recepte sa konsolidovanom serverskom API logikom i živim web izdanjem.',
+    descriptionEn: 'Smart dietary planner and personalized recipe assistant powered by AI models with consolidated serverless API logic.',
+    tech: ['TypeScript', 'Serverless API', 'AI Models', 'Vercel'],
+    language: 'TypeScript',
+    githubUrl: 'https://github.com/gslavisam/NutriApp',
+    liveUrl: 'https://nutri-zdravo.vercel.app',
+    accent: 'emerald'
+  },
+  {
+    id: 'rubikscube',
+    rank: 6,
+    tier: 'featured',
+    title: "Rubik's Cube",
+    subtitleSr: 'Interaktivna Rubikova kocka',
+    subtitleEn: "Interactive Rubik's Cube",
+    descriptionSr: 'Interaktivna web verzija Rubikove kocke sa preglednim prikazom JSON stanja kocke i direktnom kontrolom poteza.',
+    descriptionEn: "Interactive web Rubik's Cube with a dedicated JSON state inspection panel and responsive controls.",
+    tech: ['HTML', 'JavaScript', 'State Visualization', 'Vercel'],
+    language: 'HTML',
+    githubUrl: 'https://github.com/gslavisam/Rubik-s-Cube',
+    liveUrl: 'https://rubikova.vercel.app',
+    accent: 'rose'
+  },
+  // More notable repos from GitHub screenshot
+  {
+    id: 'ai-uc-pmo-toolkit',
+    rank: 7,
+    tier: 'more',
+    title: 'ai-uc-pmo-toolkit',
+    subtitleSr: 'PMO & BA automatizacija',
+    subtitleEn: 'PMO & BA Automation',
+    descriptionSr: 'Istraživanje AI slučajeva upotrebe, procena pristupa i planiranje implementacije za veću efikasnost PMO i BA timova.',
+    descriptionEn: 'AI Use Cases research, approach assessment, and implementation planning for PMO & Business Analysis efficiency.',
+    tech: ['Python', 'PMO', 'BA'],
+    language: 'Python',
+    githubUrl: 'https://github.com/gslavisam/ai-uc-pmo-toolkit',
+    accent: 'indigo'
+  },
+  {
+    id: 'b2b-systems-analyst-toolkit',
+    rank: 8,
+    tier: 'more',
+    title: 'b2b-systems-analyst-toolkit',
+    subtitleSr: 'BA automatizacija',
+    subtitleEn: 'BA Automation Showcase',
+    descriptionSr: 'Kolekcija malih, testabilnih alata koji rešavaju tipične probleme isporuke, podataka i kontrole u poslovnoj analizi.',
+    descriptionEn: 'BA automation showcase turning common delivery, data, and control problems into small, testable tools.',
+    tech: ['Python', 'Data Control', 'Automation'],
+    language: 'Python',
+    githubUrl: 'https://github.com/gslavisam/b2b-systems-analyst-toolkit',
+    accent: 'cyan'
+  },
+  {
+    id: 'ai-ba-smb',
+    rank: 9,
+    tier: 'more',
+    title: 'ai-ba-smb',
+    subtitleSr: 'Deterministička analiza prodaje i zaliha',
+    subtitleEn: 'Private-First SMB Analytics',
+    descriptionSr: 'Reflex aplikacija za analizu prodaje i zaliha malih i srednjih preduzeća sa determinističkim KPI-jevima, detekcijom anomalija i CrewAI rezimeima.',
+    descriptionEn: 'Private-first Reflex app for SMB sales and inventory analysis with deterministic KPIs, anomaly detection, and CrewAI summaries.',
+    tech: ['Python', 'Reflex', 'CrewAI'],
+    language: 'Python',
+    githubUrl: 'https://github.com/gslavisam/ai-ba-smb',
+    accent: 'emerald'
+  },
+  {
+    id: 'smartpm-studio',
+    rank: 10,
+    tier: 'more',
+    title: 'SmartPM_studio',
+    subtitleSr: 'Kanban sa autonomnim AI PM-om',
+    subtitleEn: 'Kanban with AI Project Manager',
+    descriptionSr: 'Kanban tabla proširena autonomnim AI projekt menadžerom za pomoć pri planiranju i praćenju zadataka.',
+    descriptionEn: 'Kanban board with an autonomous AI project manager workflow.',
+    tech: ['TypeScript', 'Kanban', 'AI Agents'],
+    language: 'TypeScript',
+    githubUrl: 'https://github.com/gslavisam/SmartPM_studio',
+    accent: 'purple'
+  },
+  {
+    id: 'rth-analyzer',
+    rank: 11,
+    tier: 'more',
+    title: 'RTH-Analyzer',
+    subtitleSr: 'Analiza Regular Trading Hours podataka',
+    subtitleEn: 'Regular Trading Hours Analytics',
+    descriptionSr: 'Alat za analizu, vizuelizaciju i obradu RTH (Regular Trading Hours) podataka i metrika performansi, uz PWA podršku.',
+    descriptionEn: 'Tool for analyzing, visualizing, and processing Regular Trading Hours (RTH) data and performance metrics with PWA support.',
+    tech: ['TypeScript', 'PWA', 'Vercel'],
+    language: 'TypeScript',
+    githubUrl: 'https://github.com/gslavisam/RTH-Analyzer',
+    liveUrl: 'https://rth-analyzer.vercel.app',
+    accent: 'amber'
+  },
+  {
+    id: 'financial-agent',
+    rank: 12,
+    tier: 'more',
+    title: 'financial_agent',
+    subtitleSr: 'Agregacija tržišnih podataka',
+    subtitleEn: 'Market Data Collector',
+    descriptionSr: 'Python aplikacija za prikupljanje i agregaciju tržišnih podataka iz više izvora.',
+    descriptionEn: 'Python application for collecting and aggregating market data from multiple sources.',
+    tech: ['Python', 'Data Aggregation'],
+    language: 'Python',
+    githubUrl: 'https://github.com/gslavisam/financial_agent',
+    accent: 'cyan'
+  },
+  {
+    id: 'harmonix-ai',
+    rank: 13,
+    tier: 'more',
+    title: 'Harmonix_AI',
+    subtitleSr: 'AI asistent za harmoniju',
+    subtitleEn: 'AI Chord Progression Assistant',
+    descriptionSr: 'AI asistent za analizu progresije akorada iz notacije ili ručnog unosa, uz harmonijske uvide i generisanje walking bass linija.',
+    descriptionEn: 'AI assistant for chord progression analysis from notation or manual input, with harmonic insights and walking bass generation.',
+    tech: ['Python', 'Music AI'],
+    language: 'Python',
+    githubUrl: 'https://github.com/gslavisam/Harmonix_AI',
+    accent: 'purple'
+  },
+  {
+    id: 'kickoff3d',
+    rank: 14,
+    tier: 'more',
+    title: 'KickOff3D',
+    subtitleSr: '3D web projekat',
+    subtitleEn: '3D Web App',
+    descriptionSr: 'Interaktivni TypeScript 3D web projekat objavljen na Vercel-u.',
+    descriptionEn: 'Interactive TypeScript 3D web application deployed on Vercel.',
+    tech: ['TypeScript', 'Vercel'],
+    language: 'TypeScript',
+    githubUrl: 'https://github.com/gslavisam/KickOff3D',
+    liveUrl: 'https://kick-off3d.vercel.app',
+    accent: 'rose'
+  },
+  {
+    id: 'affiliatehub',
+    rank: 15,
+    tier: 'more',
+    title: 'affiliatehub',
+    subtitleSr: 'Responsive affiliate web aplikacija',
+    subtitleEn: 'Conversion-Focused Web App',
+    descriptionSr: 'Moderna, responzivna web aplikacija za promociju digitalnih affiliate programa sa Google Analytics 4 integracijom.',
+    descriptionEn: 'Modern, responsive web application for promoting digital affiliate programs with GA4 integration.',
+    tech: ['TypeScript', 'GA4', 'Vercel'],
+    language: 'TypeScript',
+    githubUrl: 'https://github.com/gslavisam/affiliatehub',
+    liveUrl: 'https://affiliatehub-rho.vercel.app',
+    accent: 'indigo'
+  }
+];
+
+export const experienceHistory: ExperienceItem[] = [
+  {
+    id: 'magna',
+    company: 'Magna',
+    roleSr: 'Senior Business Analyst',
+    roleEn: 'Senior Business Analyst',
+    period: '2021 – Danas',
+    location: 'Beograd, Srbija',
+    pillar: 'leadership',
+    bulletsSr: [
+      'Vođenje prikupljanja i analize poslovnih zahteva i izrada Statements of Requirements (SoR).',
+      'Dizajn arhitekture podataka i strategija integracije za DWH, analitiku i izveštavanje; ekstrakcija SAP podataka.',
+      'Orkestracija Workday i OneStream integracionih projekata od planiranja do puštanja u rad.',
+      'AI PMO Use Cases (OKR): BA AI Workbench (IEEE 29148, trasabilnost, SoR, analiza uticaja) i AI UC PMO (5 kontrolisanih PMO tokova rada).',
+      'Spend Harmonization reverzni inženjering: 104 zahteva, 14 konflikata i 18 otvorenih pitanja sa izvornim referencama.',
+      'Podrška ML projektima u proizvodnji (obuka): KNN, Random Forest, K-means, regresija i neuronske mreže.'
+    ],
+    bulletsEn: [
+      'Lead requirements gathering and analysis across business and IT departments, translating needs into Statements of Requirements.',
+      'Design data architecture and integration strategies for DWH, analytics, and reporting; SAP data extraction.',
+      'Orchestrated Workday and OneStream integration projects from planning through deployment.',
+      'AI PMO Use Cases (OKR): BA AI Workbench (IEEE 29148, traceability, SoR, impact analysis) and AI UC PMO (5 governed workflows).',
+      'Spend Harmonization reverse engineering: 104 requirements, 14 conflicts, and 18 open questions grounded in source evidence.',
+      'Supported automotive ML projects (training): KNN, Random Forest, K-means, regression, and neural networks.'
+    ]
+  },
+  {
+    id: 'semantra-exp',
+    company: 'Semantra (samostalna proizvodna inicijativa)',
+    roleSr: 'Ko-autor i tehnički doprinos proizvodu',
+    roleEn: 'Product Initiative (team-led, independent of Magna)',
+    period: 'Aktivno',
+    pillar: 'ai',
+    bulletsSr: [
+      'Deo malog tima koji razvija Semantra — proverljiv proizvod za semantičko mapiranje šema i upravljanje podacima (uključujući Mapping Agent prototip).',
+      'Mapiranje ka kanonskim modelima podataka, AI asistirane odluke uz ljudski pregled i automatsko generisanje transformacione logike (SQL, dbt, PySpark).',
+      'Tehnički razvoj (Python, FastAPI, Pydantic, Streamlit) i pozicioniranje proizvoda za enterprise sagovornike.'
+    ],
+    bulletsEn: [
+      'Part of a small team building Semantra, an explainable semantic schema-mapping and data governance product (including a Mapping Agent prototype).',
+      'Semantic schema mapping against canonical data models, AI-assisted mapping decisions with human review, and automated generation of SQL, dbt, and PySpark transformation logic.',
+      'Contribute to technical development (Python, FastAPI, Pydantic, Streamlit) and product positioning for enterprise stakeholders.'
+    ]
+  },
+  {
+    id: 'mdprofy-smatsa',
+    company: 'MD&Profy (klijent: SMATSA)',
+    roleSr: 'Business Analyst',
+    roleEn: 'Business Analyst',
+    period: '2018 – 2021',
+    location: 'Beograd, Srbija',
+    pillar: 'leadership',
+    bulletsSr: [
+      'End-to-end poslovna i sistemska analiza za velike sisteme planiranja, budžetiranja i upravljanja imovinom (Enterprise Architecture, bez DWH-a).',
+      'Arhitektonska dekompozicija i reverzni inženjering nasleđenih procesa i aplikacija radi dizajna optimizovanog pejzaža.',
+      'Automatsko profilisanje nasleđenih podataka u Python-u za prelazak iz As-Is u To-Be arhitekturu.',
+      'Uspostavljanje okvira upravljanja arhitekturom, gap analiza i strateška mapa puta.'
+    ],
+    bulletsEn: [
+      'Led end-to-end business and systems analysis for large-scale Planning & Budgeting and Asset Management systems (Enterprise Architecture, no DWH).',
+      'Architectural decomposition and reverse engineering of legacy processes and applications to design an optimized landscape.',
+      'Automated legacy data profiling in Python to streamline the As-Is to To-Be transition.',
+      'Established an architecture governance framework, gap analysis, and strategic IT roadmap.'
+    ]
+  },
+  {
+    id: 'mdprofy-ea',
+    company: 'MD&Profy (međunarodni klijenti)',
+    roleSr: 'EA & DA Architect',
+    roleEn: 'EA & DA Architect',
+    period: '2015 – 2018',
+    location: 'Beograd, Srbija',
+    pillar: 'integration',
+    bulletsSr: [
+      'Dizajn Enterprise i Data Architecture za SAP AG, ING Bank, AKBank, KKB (Turska) i AHB (UAE).',
+      'SAP AG: razvoj informacionog modela i metoda upravljanja kvalitetom metapodataka.',
+      'Podizanje zrelosti COBIT informacione arhitekture za bankarske klijente i automatizacija standarda podataka.',
+      'Izrada inventara metapodataka za jedinstveno praćenje veza između podataka, aplikacija i infrastrukture.'
+    ],
+    bulletsEn: [
+      'Designed Enterprise and Data Architecture for SAP AG, ING Bank, AKBank, KKB (Turkey), and AHB (UAE).',
+      'SAP AG: developed the Information Model and metadata quality governance methods.',
+      'Raised COBIT Information Architecture maturity for banking clients through automated data standards.',
+      'Engineered metadata inventories enabling single-point tracking across data, application, and infrastructure layers.'
+    ]
+  },
+  {
+    id: 'stim-ict',
+    company: 'S-TIM ICT',
+    roleSr: 'IT Project Manager & Strategic Advisor',
+    roleEn: 'IT Project Manager & Strategic Advisor',
+    period: '2012 – 2022',
+    location: 'Beograd, Srbija',
+    pillar: 'integration',
+    bulletsSr: [
+      'Samostalno vođenje celokupnog ciklusa ERP, WMS i Odoo implementacija za državne organe i korporacije (Core Distribution, Beohemija).',
+      'DWH ulazni tokovi za fajlove od 20M+ redova; izrada Data Martova i izveštavanja u Power BI, QlikView i Pentaho.',
+      'Integracija podataka (Informix, Oracle, MS SQL, PostgreSQL) pomoću Talend, Kettle i SSIS alata.',
+      'Strateško savetovanje za UNDP i javni sektor (ISO 27000, ITIL, COBIT) i specifikacija operativno-analitičkog podsistema za Poresku policiju.'
+    ],
+    bulletsEn: [
+      'Independently led full-cycle ERP, WMS, and Odoo implementations for government ministries and corporations (Core Distribution, Beohemija).',
+      'Designed DWH input flows for 20M+ row files; built Data Marts and reporting in Power BI, QlikView, and Pentaho.',
+      'Consolidated data across Informix, Oracle, MS SQL, and PostgreSQL using Talend, Kettle, and SSIS.',
+      'Advised UNDP and public-sector clients on IT strategy and security (ISO 27000, ITIL, COBIT); specified the Tax Police Operational Analysis sub-system.'
+    ]
+  },
+  {
+    id: 'earlier',
+    company: 'Ranije pozicije',
+    roleSr: 'IT menadžment i upravljanje kvalitetom',
+    roleEn: 'IT Management & Quality',
+    period: '2000 – 2012',
+    location: 'Beograd, Srbija',
+    pillar: 'leadership',
+    bulletsSr: [
+      'Centro-Štampa (IT Executive, 2010–2012): tim od 25 ljudi, podrška za ~2.500 korisnika, OPEX/CAPEX budžeti, POS i konsolidacija serverske sale.',
+      'Centroproizvod (IT Manager, 2004–2010): ERP, WMS, SharePoint, MS SQL Analysis Services i Data Martovi (Prodaja, Finansije, Proizvodnja, Logistika).',
+      'Jasmin (IT Specialist, 2002–2004): uvođenje poslovnog softvera u centrali i 30 maloprodajnih objekata.',
+      'ZPB (Quality Specialist, 2000–2002): član tima za implementaciju ISO 9000 standarda.'
+    ],
+    bulletsEn: [
+      'Centro-Štampa (IT Executive, 2010–2012): led a team of 25 supporting ~2,500 users; OPEX/CAPEX budgets; accounting, POS & server-room consolidation.',
+      'Centroproizvod (IT Manager, 2004–2010): ERP, WMS, SharePoint, MS SQL Analysis Services & Data Marts (Sales, Finance, Production, Logistics).',
+      'Jasmin (IT Specialist, 2002–2004): project manager for business software rollout across HQ and 30 retail stores.',
+      'ZPB (Quality Specialist, 2000–2002): key team member in ISO 9000 implementation.'
+    ]
   }
 ];
 
 export const initialTimelineSteps: TimelineStep[] = [
   {
     id: 1,
-    title: 'Skeniranje 25+ godina IT iskustva',
-    titleEn: 'Scanning 25+ years of IT experience',
+    title: 'Pregled 25+ godina IT iskustva',
+    titleEn: 'Reviewing 25+ years of IT experience',
     status: 'completed',
     actionType: 'search',
-    description: 'Pretraga i verifikacija opsežnog profesionalnog opusa Slaviše Milinkovića.',
-    descriptionEn: 'Searching and verifying the extensive professional portfolio of Slavisa Milinkovic.',
+    description: 'Verifikovana radna biografija, obrazovanje i ključne uloge.',
+    descriptionEn: 'Verified career history, education, and leadership roles.',
     timestamp: '08:12:05',
     outputLog: [
-      '🔍 Inicijalizacija pretrage: "Slaviša Milinković"',
-      '👉 Obrazovanje: M.Sc. u industrijskom inženjerstvu, Mašinski fakultet Beograd (1993-1999)',
-      '👉 Početni istorijat: Jasmin (2002-2004), Centroproizvod (2004-2010), Centro-Štampa (2010-2012)',
-      '👉 Konsultantski rad: S-TIM ICT (2012-2022) - UNDP, ministarstva, Carnex, Beohemija',
-      '👉 Arhitektura preduzeća: MD&Profy (2015-2022) - SMATSA, SAP AG, ING Bank, AKBank, KKB',
-      '👉 Trenutna pozicija: Senior Business Analyst u Magna International (2021-Present)',
-      '🟢 Uspešno verifikovan profil Enterprise & Data eksperta!'
+      '🔍 Profil: Slaviša Milinković (smilinkovic@outlook.com | gslavisam@gmail.com)',
+      '👉 Obrazovanje: M.Sc. industrijskog inženjerstva, Mašinski fakultet Beograd (1993–1999)',
+      '👉 Ranije uloge: ZPB (2000–2002), Jasmin (2002–2004), Centroproizvod (2004–2010), Centro-Štampa (2010–2012)',
+      '👉 S-TIM ICT (2012–2022): ERP, WMS, Odoo, DWH (20M+ redova), UNDP, Poreska policija',
+      '👉 MD&Profy (2015–2018): EA & DA za SAP AG, ING Bank, AKBank, KKB, AHB',
+      '👉 MD&Profy (2018–2021): SMATSA — EA i sistemi planiranja i budžetiranja',
+      '🟢 Trenutna uloga: Senior Business Analyst u Magna International (2021–Danas)'
     ],
     outputLogEn: [
-      '🔍 Initializing search: "Slavisa Milinkovic"',
-      '👉 Education: M.Sc. in Industrial Engineering, Faculty of Mechanical Engineering Belgrade (1993-1999)',
-      '👉 Early history: Jasmin (2002-2004), Centroproizvod (2004-2010), Centro-Stampa (2010-2012)',
-      '👉 Consulting work: S-TIM ICT (2012-2022) - UNDP, ministries, Carnex, Beohemija',
-      '👉 Enterprise Architecture: MD&Profy (2015-2022) - SMATSA, SAP AG, ING Bank, AKBank, KKB',
-      '👉 Current Position: Senior Business Analyst at Magna International (2021-Present)',
-      '🟢 Successfully verified Enterprise & Data expert profile!'
+      '🔍 Profile: Slaviša Milinković (smilinkovic@outlook.com | gslavisam@gmail.com)',
+      '👉 Education: M.Sc. in Industrial Engineering, Faculty of Mechanical Engineering Belgrade (1993–1999)',
+      '👉 Earlier roles: ZPB (2000–2002), Jasmin (2002–2004), Centroproizvod (2004–2010), Centro-Štampa (2010–2012)',
+      '👉 S-TIM ICT (2012–2022): ERP, WMS, Odoo, DWH (20M+ rows), UNDP, Tax Police',
+      '👉 MD&Profy (2015–2018): EA & DA for SAP AG, ING Bank, AKBank, KKB, AHB',
+      '👉 MD&Profy (2018–2021): SMATSA — EA, Planning & Budgeting and Asset Management',
+      '🟢 Current role: Senior Business Analyst at Magna International (2021–Present)'
     ]
   },
   {
     id: 2,
-    title: 'Analiza integracija i arhitekture podataka',
-    titleEn: 'Integration & Data Architecture Analysis',
+    title: 'Arhitektura podataka i enterprise integracije',
+    titleEn: 'Data Architecture & Enterprise Integrations',
     status: 'completed',
     actionType: 'click',
-    description: 'Duboka analiza SAP, Workday, OneStream i Odoo implementacija.',
-    descriptionEn: 'In-depth analysis of SAP, Workday, OneStream, and Odoo implementations.',
+    description: 'SAP, Workday, OneStream, Odoo, DWH šeme i Data Vault 2.0.',
+    descriptionEn: 'SAP, Workday, OneStream, Odoo, DWH schemas, and Data Vault 2.0.',
     timestamp: '08:12:12',
     outputLog: [
-      '🌐 Skeniranje sistema integracija...',
-      '📈 Magna: Vođenje Workday i OneStream integracija, te SAP ekstrakcija podataka.',
-      '💼 MD&Profy: Dizajn data arhitekture za SAP AG, ING Bank, AKBank, KKB i AHB Bank.',
-      '🏢 S-TIM ICT: Odoo implementacija kataloga poslova za Ministarstvo državne uprave.',
-      '🔗 Arhitektura upravljanja: Primena COBIT, ITIL, ISO 27000 i TOGAF principa.',
-      '🟢 Mapirani kompleksni korporativni tokovi podataka.'
+      '🌐 Mapiranje enterprise sistema i integracionih slojeva...',
+      '📈 Magna: Workday i OneStream integracije, SAP ekstrakcija, Databricks i Azure Synapse.',
+      '💼 MD&Profy: Enterprise & Data Architecture za SAP AG, ING Bank, AKBank, KKB i AHB.',
+      '🏢 S-TIM ICT: DWH (Star Schema, Snowflake Schema, Data Vault 2.0), Odoo ERP i WMS.',
+      '🔗 Upravljanje: COBIT, ITIL, ISO 27000, UML, BPMN 2.0 i DDD.',
+      '🟢 Kompletan pregled arhitektonskog iskustva.'
     ],
     outputLogEn: [
-      '🌐 Scanning system integrations...',
-      '📈 Magna: Managing Workday & OneStream integrations, and SAP data extraction.',
-      '💼 MD&Profy: Designing data architecture for SAP AG, ING Bank, AKBank, KKB, and AHB Bank.',
-      '🏢 S-TIM ICT: Odoo job catalog implementation for the Ministry of Public Administration.',
-      '🔗 Governance Architecture: Applying COBIT, ITIL, ISO 27000, and TOGAF principles.',
-      '🟢 Mapped complex corporate data flows.'
+      '🌐 Mapping enterprise systems and integration layers...',
+      '📈 Magna: Workday & OneStream integrations, SAP extraction, Databricks & Azure Synapse.',
+      '💼 MD&Profy: Enterprise & Data Architecture for SAP AG, ING Bank, AKBank, KKB, and AHB.',
+      '🏢 S-TIM ICT: DWH (Star Schema, Snowflake Schema, Data Vault 2.0), Odoo ERP & WMS.',
+      '🔗 Governance: COBIT, ITIL, ISO 27000, UML, BPMN 2.0 & DDD.',
+      '🟢 Complete architecture experience mapped.'
     ]
   },
   {
     id: 3,
-    title: 'Evaluacija AI & Machine Learning ekspertize',
-    titleEn: 'AI & Machine Learning Expertise Evaluation',
+    title: 'AI rešenja, Semantra i PMO automatizacija',
+    titleEn: 'AI Solutions, Semantra & PMO Automation',
     status: 'completed',
     actionType: 'code',
-    description: 'Analiziranje mašinskog učenja i automatizacije u industrijskim sistemima.',
-    descriptionEn: 'Analyzing machine learning and automation in industrial systems.',
+    description: 'Deterministički AI tokovi, BA AI Workbench i Semantra V1.3.',
+    descriptionEn: 'Deterministic-first AI workflows, BA AI Workbench, and Semantra V1.3.',
     timestamp: '08:12:20',
     outputLog: [
-      '🤖 Detekcija ML & Data Science modela na Magna i S-TIM ICT projektima...',
-      '🛠️ ML modeli u proizvodnji: Primena KNN, Random Forest i neuronskih mreža za optimizaciju.',
-      '📈 Predviđanje vremenskih serija: AutoGluon i TimeGPT integracije.',
-      '🧠 Fino podešavanje otvorenih modela: Gemma i LLaMA preko PEFT/LoRA i Unsloth.',
-      '🐍 Napredna automatizacija: Databricks i PySpark za obradu velikih datoteka (20M+ redova po fajlu).',
-      '🟢 Generisana karta ekspertize u mašinskom učenju i DWH analitici.'
+      '🤖 AI PMO Use Cases (Magna OKR): BA AI Workbench & AI UC PMO (5 kontrolisanih tokova).',
+      '📊 Spend Harmonization: 104 zahteva, 14 konflikata, 18 otvorenih pitanja uz trasabilnost.',
+      '🛠️ Semantra V1.3: Multi-signal mapiranje šema + Trust Review (HITL) + kod (SQL, dbt, PySpark).',
+      '🐍 Inženjering: Python, FastAPI, Pydantic v2, React, TypeScript, Databricks, PySpark, pgvector.',
+      '🟢 Fokus na objašnjivim, proverljivim odlukama bez „black-box“ rizika.'
     ],
     outputLogEn: [
-      '🤖 Detecting ML & Data Science models on Magna and S-TIM ICT projects...',
-      '🛠️ ML models in production: Applying KNN, Random Forest, and neural networks for optimization.',
-      '📈 Time series forecasting: AutoGluon and TimeGPT integrations.',
-      '🧠 Fine-tuning open models: Gemma and LLaMA via PEFT/LoRA and Unsloth.',
-      '🐍 Advanced automation: Databricks and PySpark for processing large datasets (20M+ rows per file).',
-      '🟢 Generated expertise map in Machine Learning & DWH analytics.'
+      '🤖 AI PMO Use Cases (Magna OKR): BA AI Workbench & AI UC PMO (5 governed workflows).',
+      '📊 Spend Harmonization: 104 requirements, 14 conflicts, 18 open questions with traceability.',
+      '🛠️ Semantra V1.3: Multi-signal schema mapping + HITL Trust Review + SQL, dbt, PySpark code output.',
+      '🐍 Engineering: Python, FastAPI, Pydantic v2, React, TypeScript, Databricks, PySpark, pgvector.',
+      '🟢 Focused on explainable, audit-ready decisions without black-box opacity.'
     ],
     codeFiles: [
       {
         name: 'ml_pipeline_pyspark.py',
         language: 'python',
-        content: `from pyspark.sql import SparkSession\nfrom pyspark.ml.regression import RandomForestRegressor\nfrom pyspark.ml.feature import VectorAssembler\n\ndef optimize_manufacturing_process(data_path):\n    # Inicijalizacija Spark/Databricks sesije za obradu 20M+ redova\n    spark = SparkSession.builder.appName("MagnaMLOptimization").getOrCreate()\n    df = spark.read.csv(data_path, header=True, inferSchema=True)\n    \n    # Izbor ključnih karakteristika (temperatura, pritisak, sila, ciklus)\n    feature_cols = ['temp', 'pressure', 'force_kn', 'cycle_time_s']\n    assembler = VectorAssembler(inputCols=feature_cols, outputCol="features")\n    df_assembled = assembler.transform(df)\n    \n    # Random Forest model na Databricks klasteru\n    rf = RandomForestRegressor(featuresCol="features", labelCol="quality_index", numTrees=100)\n    model = rf.fit(df_assembled)\n    \n    return model.featureImportances`
+        content: `from pyspark.sql import SparkSession\nfrom pyspark.ml.regression import RandomForestRegressor\nfrom pyspark.ml.feature import VectorAssembler\n\ndef train_manufacturing_model(data_path):\n    # Databricks / PySpark primer za obuku ML modela\n    spark = SparkSession.builder.appName("ManufacturingMLTraining").getOrCreate()\n    df = spark.read.csv(data_path, header=True, inferSchema=True)\n\n    feature_cols = ['temp', 'pressure', 'force_kn', 'cycle_time_s']\n    assembler = VectorAssembler(inputCols=feature_cols, outputCol="features")\n    df_assembled = assembler.transform(df)\n\n    rf = RandomForestRegressor(featuresCol="features", labelCol="quality_index", numTrees=100)\n    model = rf.fit(df_assembled)\n\n    return model.featureImportances`
       }
     ]
   },
   {
     id: 4,
-    title: 'Lansiranje preduzetničkog workspace-a',
-    titleEn: 'Launching the Agentic Workspace',
+    title: 'Objavljeni projekti (GitHub & Vercel)',
+    titleEn: 'Published Projects (GitHub & Vercel)',
     status: 'running',
     actionType: 'render',
-    description: 'Podizanje interaktivnih simulatora za Magna ML, S-TIM ICT DWH i Semantra pretragu.',
-    descriptionEn: 'Booting interactive simulators for Magna ML, S-TIM ICT DWH, and Semantra search.',
+    description: '18 GitHub repozitorijuma i aktivne live aplikacije.',
+    descriptionEn: '18 GitHub repositories and live deployed applications.',
     timestamp: '08:12:28',
     outputLog: [
-      '🎨 Učitavanje moderne tamne teme sa indigo i cijan akcentima...',
-      '⚙️ Integracija Magna ML & Enterprise simulatora...',
-      '📊 Integracija S-TIM ICT DWH i Odoo analitike...',
-      '🔍 Učitavanje Semantra Semantic Search interfejsa i vektorskih indeksa...',
-      '🔐 Podizanje bezbednih formi za poruke i feedback...',
-      '⏳ Spreman za interakciju i testiranje!'
+      '🥇 #1 Semantra (gslavisam/Semantra & semantra_ai) — V1.3 Workbench',
+      '🥈 #2 Market Pulse (f_crypto_pulse_ai & f_trade_ovw) — ftradeovw.vercel.app',
+      '🥉 #3 Šah (sah) — sah-eta.vercel.app',
+      '📰 #4 SerbianNews (srbnews) — srbnews.vercel.app',
+      '🥗 #5 NutriApp — nutri-zdravo.vercel.app',
+      '🧩 #6 Rubik\'s Cube (Rubik-s-Cube) — rubikova.vercel.app',
+      '🔗 + ai-uc-pmo-toolkit, b2b-systems-analyst-toolkit, ai-ba-smb, SmartPM_studio, RTH-Analyzer...'
     ],
     outputLogEn: [
-      '🎨 Loading modern dark theme with indigo and cyan accents...',
-      '⚙️ Integrating Magna ML & Enterprise simulators...',
-      '📊 Integrating S-TIM ICT DWH & Odoo analytics...',
-      '🔍 Loading Semantra Semantic Search interface and vector indexes...',
-      '🔐 Setting up secure message and feedback forms...',
-      '⏳ Ready for interaction and testing!'
+      '🥇 #1 Semantra (gslavisam/Semantra & semantra_ai) — V1.3 Workbench',
+      '🥈 #2 Market Pulse (f_crypto_pulse_ai & f_trade_ovw) — ftradeovw.vercel.app',
+      '🥉 #3 Chess / Šah (sah) — sah-eta.vercel.app',
+      '📰 #4 SerbianNews (srbnews) — srbnews.vercel.app',
+      '🥗 #5 NutriApp — nutri-zdravo.vercel.app',
+      '🧩 #6 Rubik\'s Cube (Rubik-s-Cube) — rubikova.vercel.app',
+      '🔗 + ai-uc-pmo-toolkit, b2b-systems-analyst-toolkit, ai-ba-smb, SmartPM_studio, RTH-Analyzer...'
     ]
   }
 ];

@@ -1,6 +1,6 @@
 {
   "name": "Slavisa Portfolio",
-  "description": "Interaktivni portfolio za Slavišu (gslavisam) dizajniran kao Agentic Workspace.",
+  "description": "Portfolio i digitalni CV Slaviše Milinkovića: Enterprise & Data arhitektura, poslovna analiza, PMO automatizacija i proverljivi AI sistemi (Semantra, Market Pulse, live projekti).",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

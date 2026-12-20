@@ -3,20 +3,22 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
-import { 
-  Send, 
-  MessageSquare, 
-  User, 
-  Mail, 
+import React, { useState } from 'react';
+import {
+  Send,
+  User,
+  Mail,
   CheckCircle,
-  Clock,
   FileText,
   Github,
   Linkedin,
-  ExternalLink
+  ExternalLink,
+  Phone,
+  Copy,
+  Check,
+  Globe
 } from 'lucide-react';
-import { ContactMessage } from '../../types';
+import { systemProfile } from '../../data';
 
 interface FeedbackSectionProps {
   language: 'sr' | 'en';
@@ -26,68 +28,101 @@ export default function FeedbackSection({ language }: FeedbackSectionProps) {
   const [sender, setSender] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [targetEmail, setTargetEmail] = useState<string>(systemProfile.email);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
+  const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
+
+  const handleCopyEmail = (addr: string) => {
+    navigator.clipboard.writeText(addr);
+    setCopiedEmail(addr);
+    setTimeout(() => setCopiedEmail(null), 2000);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
 
     if (!sender.trim() || !email.trim() || !message.trim()) {
-      setError(language === 'sr' ? 'Sva polja su obavezna!' : 'All fields are required!');
+      setError(language === 'sr' ? 'Sva polja su obavezna.' : 'All fields are required.');
       return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      setError(language === 'sr' ? 'Molimo unesite validnu e-mail adresu!' : 'Please enter a valid email address!');
+      setError(language === 'sr' ? 'Unesite ispravnu e-mail adresu.' : 'Please enter a valid email address.');
       return;
     }
 
-    const newMsg: ContactMessage = {
-      id: Math.random().toString(36).substring(7),
-      sender,
-      email,
-      message,
-      timestamp: language === 'sr' ? 'Sada' : 'Just now'
-    };
+    const subject = encodeURIComponent(
+      language === 'sr' ? `Poruka sa portfolija — ${sender}` : `Portfolio inquiry — ${sender}`
+    );
+    const body = encodeURIComponent(
+      `${language === 'sr' ? 'Pošiljalac' : 'Sender'}: ${sender}\nE-mail: ${email}\n\n${message}`
+    );
 
-    // Save to localStorage quietly for persistence
-    try {
-      const saved = localStorage.getItem('slavisa_portfolio_msgs');
-      const existing = saved ? JSON.parse(saved) : [];
-      localStorage.setItem('slavisa_portfolio_msgs', JSON.stringify([newMsg, ...existing]));
-    } catch (err) {
-      // Ignore silent storage errors
-    }
+    const link = document.createElement('a');
+    link.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+    link.click();
 
-    // Clear form
-    setSender('');
-    setEmail('');
-    setMessage('');
     setSubmitted(true);
-
-    setTimeout(() => setSubmitted(false), 4000);
+    setTimeout(() => setSubmitted(false), 5000);
   };
 
   return (
     <div className="space-y-8 max-w-xl mx-auto font-sans">
-      {/* Container Card */}
-      <div className="bg-[#080808]/50 p-6 sm:p-8 rounded-2xl border border-white/5 shadow-lg space-y-6">
-        
+      <div className="bg-[#080808]/60 p-6 sm:p-8 rounded-2xl border border-white/10 shadow-lg space-y-6">
         <div className="space-y-2 text-center">
           <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight font-sans">
-            {language === 'sr' ? 'Pošalji poruku Slaviši' : 'Leave a Message'}
+            {language === 'sr' ? 'Pošalji poruku Slaviši' : 'Send a Message'}
           </h2>
           <p className="text-xs sm:text-sm text-gray-400 font-sans leading-relaxed max-w-md mx-auto">
-            {language === 'sr' 
-              ? 'Ostavi komentar, postavi pitanje ili se poveži u vezi sa integracijom korporativnih sistema.'
-              : 'Leave your feedback, ask questions, or reach out regarding enterprise systems integration.'}
+            {language === 'sr'
+              ? 'Forma otvara vaš e-mail klijent sa pripremljenom porukom za izabranu adresu — tako poruka zaista stiže direktno Slaviši.'
+              : 'This form opens your email client pre-addressed to your selected inbox so your message goes directly to Slaviša.'}
           </p>
         </div>
 
+        {/* Both verified email addresses + phone */}
+        <div className="space-y-2">
+          {[systemProfile.email, systemProfile.secondaryEmail].map((addr) => (
+            <div
+              key={addr}
+              className={`flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border transition-all ${
+                targetEmail === addr
+                  ? 'bg-indigo-500/10 border-indigo-500/35 text-white'
+                  : 'bg-[#030303] border-white/10 text-gray-300'
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => setTargetEmail(addr)}
+                className="flex items-center gap-2 text-xs font-mono cursor-pointer flex-1 text-left min-w-0"
+              >
+                <Mail className={`w-3.5 h-3.5 shrink-0 ${targetEmail === addr ? 'text-cyan-400' : 'text-gray-500'}`} />
+                <span className="truncate">{addr}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleCopyEmail(addr)}
+                className="p-1.5 rounded-lg hover:bg-white/10 text-gray-400 hover:text-white transition-colors cursor-pointer shrink-0"
+                title={language === 'sr' ? 'Kopiraj e-mail' : 'Copy email'}
+              >
+                {copiedEmail === addr ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+              </button>
+            </div>
+          ))}
+
+          <a
+            href={`tel:${systemProfile.phone.replace(/\s+/g, '')}`}
+            className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#030303] border border-white/10 hover:border-indigo-500/35 text-xs font-mono text-gray-300 hover:text-white transition-all"
+          >
+            <Phone className="w-3.5 h-3.5 text-indigo-400" />
+            <span>{systemProfile.phone}</span>
+          </a>
+        </div>
+
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Input Name */}
           <div className="space-y-1">
             <label className="text-[10px] font-mono uppercase tracking-wider text-indigo-400 font-bold">
               {language === 'sr' ? 'Ime' : 'Your Name'}
@@ -97,33 +132,31 @@ export default function FeedbackSection({ language }: FeedbackSectionProps) {
                 type="text"
                 value={sender}
                 onChange={(e) => setSender(e.target.value)}
-                placeholder={language === 'sr' ? 'Npr. Milan' : 'e.g. John Doe'}
+                placeholder={language === 'sr' ? 'Npr. Marko' : 'e.g. Alex Smith'}
                 id="input-sender-name"
-                className="w-full bg-[#030303] border border-white/5 focus:border-indigo-500 rounded-xl px-4 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none transition-all pl-10 font-sans"
+                className="w-full bg-[#030303] border border-white/10 focus:border-indigo-500 rounded-xl px-4 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none transition-all pl-10 font-sans"
               />
               <User className="w-4 h-4 text-gray-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
             </div>
           </div>
 
-          {/* Input Email */}
           <div className="space-y-1">
             <label className="text-[10px] font-mono uppercase tracking-wider text-indigo-400 font-bold">
-              {language === 'sr' ? 'E-mail adresa' : 'Email Address'}
+              {language === 'sr' ? 'Vaša e-mail adresa' : 'Your Email'}
             </label>
             <div className="relative">
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="npr. ime@domen.com"
+                placeholder={language === 'sr' ? 'ime@domen.com' : 'name@company.com'}
                 id="input-sender-email"
-                className="w-full bg-[#030303] border border-white/5 focus:border-indigo-500 rounded-xl px-4 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none transition-all pl-10 font-sans"
+                className="w-full bg-[#030303] border border-white/10 focus:border-indigo-500 rounded-xl px-4 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none transition-all pl-10 font-sans"
               />
               <Mail className="w-4 h-4 text-gray-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
             </div>
           </div>
 
-          {/* Input Message */}
           <div className="space-y-1">
             <label className="text-[10px] font-mono uppercase tracking-wider text-indigo-400 font-bold">
               {language === 'sr' ? 'Poruka' : 'Your Message'}
@@ -131,25 +164,26 @@ export default function FeedbackSection({ language }: FeedbackSectionProps) {
             <textarea
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder={language === 'sr' ? 'Napiši nešto lepo...' : 'Type your message here...'}
+              placeholder={language === 'sr' ? 'Napišite poruku ili upit...' : 'Type your message or inquiry...'}
               rows={4}
               id="input-sender-message"
-              className="w-full bg-[#030303] border border-white/5 focus:border-indigo-500 rounded-xl px-4 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none transition-all font-sans leading-relaxed resize-none"
+              className="w-full bg-[#030303] border border-white/10 focus:border-indigo-500 rounded-xl px-4 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none transition-all font-sans leading-relaxed resize-none"
             />
           </div>
 
-          {/* Alerts */}
           {error && (
-            <div className="p-2.5 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-sans font-medium text-center">
+            <div className="p-2.5 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-medium text-center">
               {error}
             </div>
           )}
 
           {submitted && (
-            <div className="p-2.5 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-sans font-bold flex items-center justify-center gap-1.5 animate-pulse">
-              <CheckCircle className="w-4 h-4 text-indigo-400" />
+            <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-semibold flex items-center justify-center gap-1.5">
+              <CheckCircle className="w-4 h-4 text-emerald-400" />
               <span>
-                {language === 'sr' ? 'Poruka uspešno zabeležena!' : 'Message recorded successfully!'}
+                {language === 'sr'
+                  ? `Otvoren e-mail klijent za: ${targetEmail}`
+                  : `Email client opened for: ${targetEmail}`}
               </span>
             </div>
           )}
@@ -157,86 +191,111 @@ export default function FeedbackSection({ language }: FeedbackSectionProps) {
           <button
             type="submit"
             id="btn-submit-message"
-            className="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-sans text-xs font-bold flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(34,211,238,0.4)] active:scale-[0.98] transition-all cursor-pointer"
+            className="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-sans text-xs font-bold flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(34,211,238,0.25)] active:scale-[0.98] transition-all cursor-pointer"
           >
             <Send className="w-3.5 h-3.5 text-black" />
-            <span>{language === 'sr' ? 'Pošalji' : 'Send Message'}</span>
+            <span>
+              {language === 'sr' ? `Otvori e-mail za ${targetEmail}` : `Compose email to ${targetEmail}`}
+            </span>
           </button>
         </form>
 
-        {/* Divider and Direct Links */}
-        <div className="border-t border-white/5 pt-6 mt-6 space-y-4">
+        {/* Direct Links */}
+        <div className="border-t border-white/10 pt-6 mt-6 space-y-4">
           <div className="text-center">
             <span className="text-[10px] font-mono font-bold tracking-widest text-indigo-400 uppercase">
-              {language === 'sr' ? 'Brzi linkovi' : 'Quick Links'}
+              {language === 'sr' ? 'Direktni linkovi' : 'Quick Links'}
             </span>
           </div>
-          
+
           <div className="space-y-3">
-            {/* Download CV */}
-            <div 
+            {/* Real PDF CV Download */}
+            <a
+              href={systemProfile.cvPdfUrl}
+              download="CV_Slavisa_Milinkovic_BA_AI.pdf"
               id="link-download-cv"
-              className="flex items-center gap-3 p-3 rounded-xl bg-[#030303]/40 border border-white/5 opacity-60 text-xs font-medium text-gray-400 select-none"
+              className="flex items-center gap-3 p-3 rounded-xl bg-[#030303] border border-indigo-500/25 hover:border-indigo-400/50 hover:bg-indigo-500/10 transition-all text-xs font-medium text-gray-200 hover:text-white group cursor-pointer"
             >
-              <div className="p-2 rounded-lg bg-indigo-500/5 text-gray-500">
+              <div className="p-2 rounded-lg bg-indigo-500/15 text-indigo-400 group-hover:bg-indigo-500/25 transition-colors">
                 <FileText className="w-4 h-4" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="font-semibold text-gray-400 truncate">
-                  {language === 'sr' ? '📄 Preuzmi CV (PDF) (Uskoro)' : '📄 Download CV (PDF) (Coming Soon)'}
+                <p className="font-semibold text-white truncate">
+                  {language === 'sr' ? 'Preuzmi CV (PDF)' : 'Download CV (PDF)'}
                 </p>
-                <p className="text-[10px] text-gray-500 truncate">
-                  {language === 'sr' ? 'Biografija će biti dostupna nakon što priložite fajl' : 'Resume will be available once the file is uploaded'}
+                <p className="text-[10px] text-gray-400 truncate">
+                  {language === 'sr'
+                    ? 'Slaviša Milinković — Senior Business Analyst | AI Solutions & PMO Automation'
+                    : 'Slaviša Milinković — Senior Business Analyst | AI Solutions & PMO Automation'}
                 </p>
               </div>
-            </div>
+              <ExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover:text-indigo-400 transition-colors mr-1" />
+            </a>
 
             {/* GitHub */}
-            <a 
-              href="https://github.com/gslavisam"
+            <a
+              href={systemProfile.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               id="link-github-repos"
-              className="flex items-center gap-3 p-3 rounded-xl bg-[#030303] border border-white/5 hover:border-emerald-500/30 hover:bg-white/5 transition-all text-xs font-medium text-gray-300 hover:text-white group cursor-pointer"
+              className="flex items-center gap-3 p-3 rounded-xl bg-[#030303] border border-white/10 hover:border-emerald-500/35 hover:bg-white/5 transition-all text-xs font-medium text-gray-300 hover:text-white group cursor-pointer"
             >
               <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 group-hover:bg-emerald-500/20 transition-colors">
                 <Github className="w-4 h-4" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-semibold text-white truncate">
-                  {language === 'sr' ? '💻 Pogledaj GitHub Repozitorijume (Semantra, RTH Analyzer)' : '💻 View GitHub Repositories (Semantra, RTH Analyzer)'}
+                  {language === 'sr'
+                    ? 'Pogledaj GitHub repozitorijume (18 projekata)'
+                    : 'View GitHub Repositories (18 projects)'}
                 </p>
                 <p className="text-[10px] text-gray-400 truncate">
-                  {language === 'sr' ? 'Istražite open-source projekte i kod' : 'Explore open-source codebases and public projects'}
+                  Semantra, Market Pulse, Šah, SerbianNews, NutriApp, Rubik’s Cube...
                 </p>
               </div>
               <ExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover:text-emerald-400 transition-colors mr-1" />
             </a>
 
+            {/* Live Market Pulse shortcut */}
+            <a
+              href="https://ftradeovw.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 p-3 rounded-xl bg-[#030303] border border-white/10 hover:border-cyan-500/35 hover:bg-white/5 transition-all text-xs font-medium text-gray-300 hover:text-white group cursor-pointer"
+            >
+              <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-400 group-hover:bg-cyan-500/20 transition-colors">
+                <Globe className="w-4 h-4" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-semibold text-white truncate">
+                  {language === 'sr' ? 'Market Pulse — Live kontrolni panel' : 'Market Pulse — Live Dashboard'}
+                </p>
+                <p className="text-[10px] text-gray-400 truncate">ftradeovw.vercel.app</p>
+              </div>
+              <ExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover:text-cyan-400 transition-colors mr-1" />
+            </a>
+
             {/* LinkedIn */}
-            <a 
-              href="https://www.linkedin.com/in/smilinkovic/"
+            <a
+              href={systemProfile.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
               id="link-linkedin-connect"
-              className="flex items-center gap-3 p-3 rounded-xl bg-[#030303] border border-white/5 hover:border-cyan-500/30 hover:bg-white/5 transition-all text-xs font-medium text-gray-300 hover:text-white group cursor-pointer"
+              className="flex items-center gap-3 p-3 rounded-xl bg-[#030303] border border-white/10 hover:border-cyan-500/35 hover:bg-white/5 transition-all text-xs font-medium text-gray-300 hover:text-white group cursor-pointer"
             >
               <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-400 group-hover:bg-cyan-500/20 transition-colors">
                 <Linkedin className="w-4 h-4" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-semibold text-white truncate">
-                  {language === 'sr' ? '💼 Povežimo se na LinkedIn-u' : '💼 Connect on LinkedIn'}
+                  {language === 'sr' ? 'Povežimo se na LinkedIn-u' : 'Connect on LinkedIn'}
                 </p>
-                <p className="text-[10px] text-gray-400 truncate">
-                  {language === 'sr' ? 'Profesionalno umrežavanje i saradnja' : 'Professional networking and business inquiries'}
-                </p>
+                <p className="text-[10px] text-gray-400 truncate">linkedin.com/in/smilinkovic</p>
               </div>
               <ExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover:text-cyan-400 transition-colors mr-1" />
             </a>
           </div>
         </div>
-
       </div>
     </div>
   );

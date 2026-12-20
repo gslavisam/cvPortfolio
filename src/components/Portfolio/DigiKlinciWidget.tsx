@@ -178,25 +178,53 @@ export default function DigiKlinciWidget({ language }: DigiKlinciWidgetProps) {
   return (
     <div className="space-y-6 max-w-4xl mx-auto font-sans">
       {/* Intro Header */}
-      <div className="p-6 rounded-2xl bg-gradient-to-br from-white/5 to-transparent border border-white/5 shadow-2xl space-y-4">
+      <div className="p-6 rounded-2xl bg-gradient-to-br from-white/5 to-transparent border border-white/10 shadow-2xl space-y-5">
         <div className="flex items-center gap-3">
           <span className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">
             <Database className="w-6 h-6" />
           </span>
           <div>
             <h2 className="text-xl font-bold text-white tracking-tight font-sans">
-              S-TIM ICT Enterprise ETL Flow Controller
+              {language === 'sr' ? 'Enterprise DWH, ETL & Odoo arhitektura' : 'Enterprise DWH, ETL & Odoo Architecture'}
             </h2>
             <p className="text-xs text-indigo-400 font-mono font-semibold uppercase tracking-wider">
-              {projectInfo?.role || 'Lead Solution Architect'}
+              {projectInfo?.company || 'MD&Profy / S-TIM ICT'} · {projectInfo?.role || 'EA/DA Architect'}
             </p>
           </div>
         </div>
         <p className="text-sm text-gray-300 font-sans leading-relaxed">
-          {language === 'sr' 
-            ? 'Tokom konsultantskog rada u S-TIM ICT-u, Slaviša je projektovao kompleksne tokove podataka. Ovaj simulator predstavlja principe ETL (Extract-Transform-Load) procesa. Sastavite skript (sekvencu blokova) koji ekstrahuje podatke i zaobilazi korumpirane "Dirty Data" izvore do skladišta.'
-            : 'During his consulting years at S-TIM ICT, Slaviša architected robust high-throughput data layers. This interactive game represents ETL (Extract-Transform-Load) pipeline operations. Sequence coding commands to extract and direct the flow through valid nodes, avoiding dirty corrupt sources, to load into the target Warehouse.'}
+          {language === 'sr'
+            ? 'Kroz S-TIM ICT projektovani su DWH ulazni tokovi za fajlove od 20M+ redova, Data Martovi (Power BI, QlikView, Pentaho) i Odoo/WMS implementacije. U MD&Profy-ju za SAP AG i banke rađena je Enterprise i Data arhitektura, dok je za SMATSA-u rađen EA projekat i sistemi planiranja/budžetiranja (bez DWH-a).'
+            : 'At S-TIM ICT, DWH input flows for 20M+ row files, Data Marts (Power BI, QlikView, Pentaho), and Odoo/WMS rollouts were delivered. At MD&Profy, EA/DA architecture was built for SAP AG and banks, while SMATSA focused on EA, Planning & Budgeting, and Asset Management (non-DWH).'}
         </p>
+
+        {/* Architecture Pillars */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+          <div className="p-3.5 rounded-xl bg-black/40 border border-indigo-500/20 space-y-1">
+            <span className="text-[10px] font-mono font-bold text-indigo-400 uppercase">Star & Snowflake Schema</span>
+            <p className="text-xs text-gray-300 leading-relaxed">
+              {language === 'sr'
+                ? 'Dimenzionalno modeliranje (Fact i Dimension tabele) za brzo BI izveštavanje i Data Martove.'
+                : 'Dimensional modeling (Fact & Dimension tables) optimized for BI reporting and Data Marts.'}
+            </p>
+          </div>
+          <div className="p-3.5 rounded-xl bg-black/40 border border-cyan-500/20 space-y-1">
+            <span className="text-[10px] font-mono font-bold text-cyan-400 uppercase">Data Vault 2.0</span>
+            <p className="text-xs text-gray-300 leading-relaxed">
+              {language === 'sr'
+                ? 'Hub-ovi, Linkovi i Sateliti za istorijsko praćenje, revizibilnost i integraciju više izvora.'
+                : 'Hubs, Links, and Satellites for historical tracking, auditability, and multi-source integration.'}
+            </p>
+          </div>
+          <div className="p-3.5 rounded-xl bg-black/40 border border-emerald-500/20 space-y-1">
+            <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase">Databricks, PySpark & ETL</span>
+            <p className="text-xs text-gray-300 leading-relaxed">
+              {language === 'sr'
+                ? 'Azure Synapse, dbt, Talend, SSIS, Kettle, Oracle, PostgreSQL, MS SQL Server i Informix.'
+                : 'Azure Synapse, dbt, Talend, SSIS, Kettle, Oracle, PostgreSQL, MS SQL Server & Informix.'}
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* Main Game Interface Container */}

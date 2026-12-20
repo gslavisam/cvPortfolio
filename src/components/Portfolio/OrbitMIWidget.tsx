@@ -85,9 +85,9 @@ export default function OrbitMIWidget({ language }: OrbitMIWidgetProps) {
           </div>
         </div>
         <p className="text-sm text-gray-300 font-sans leading-relaxed">
-          {language === 'sr' 
-            ? 'U automobilskoj industriji, neočekivani zastoji i pregrevanje presa izazivaju višemilionske gubitke. Ovaj interaktivni simulator prikazuje mašinsko učenje (Random Forest & KNN) koje Slaviša implementira u Magni za predviđanje mehaničkog stresa, dinamičko prilagođavanje tonaže presa i sprečavanje habanja.'
-            : 'In the automotive industry, unexpected downtime and press overheating lead to millions in losses. This interactive simulator demonstrates the Machine Learning principles (Random Forest & KNN) Slaviša implements at Magna for predictive mechanical stress bypass, dynamic tonnage adjustment, and scrap reduction.'}
+          {language === 'sr'
+            ? 'U Magni Slaviša vodi poslovnu analizu, Workday i OneStream integracije, SAP ekstrakciju i AI PMO inicijative (BA AI Workbench), a podržavao je i ML projekte u proizvodnji kroz obuku (KNN, Random Forest, K-means, regresija, neuronske mreže). Ovaj simulator je ilustrativni prikaz prediktivnog koncepta kontrole parametara prese.'
+            : 'At Magna, Slaviša leads business analysis, Workday and OneStream integrations, SAP extraction, and AI PMO initiatives (BA AI Workbench), and supported automotive ML projects (training: KNN, Random Forest, K-means, regression, neural networks). This widget is an illustrative simulation of predictive press-parameter control.'}
         </p>
       </div>
 
