@@ -199,7 +199,7 @@ export default function App() {
                       className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black text-xs font-bold transition-all cursor-pointer"
                     >
                       <Layers className="w-4 h-4" />
-                      <span>{language === 'sr' ? 'Pogledaj projekte (Semantra, Market Pulse...)' : 'View Projects (Semantra, Market Pulse...)'}</span>
+                      <span>{language === 'sr' ? 'Pogledaj projekte (Semantra, Market Pulse AI...)' : 'View Projects (Semantra, Market Pulse AI...)'}</span>
                     </button>
                     <a
                       href={systemProfile.cvPdfUrl}
@@ -247,8 +247,8 @@ export default function App() {
                       </h3>
                       <p className="text-xs text-gray-400 leading-relaxed">
                         {language === 'sr'
-                          ? 'Semantra, Market Pulse (f_crypto_pulse_ai & f_trade_ovw), Šah, SerbianNews, NutriApp, Rubik’s Cube i BA/AI alati.'
-                          : 'Semantra, Market Pulse (f_crypto_pulse_ai & f_trade_ovw), Chess, SerbianNews, NutriApp, Rubik’s Cube, and BA/AI toolkits.'}
+                          ? 'Semantra, Market Pulse AI, SmartPM Studio, Šah, Serbian News, NutriApp, Rubikova kocka, Online CV i BA/AI alati.'
+                          : 'Semantra, Market Pulse AI, SmartPM Studio, Chess, Serbian News, NutriApp, Rubik’s Cube, Online CV, and BA/AI toolkits.'}
                       </p>
                     </div>
                     <div className="flex items-center text-[11px] font-semibold text-emerald-400 pt-2">
@@ -353,8 +353,8 @@ export default function App() {
                       </h3>
                       <p className="text-xs text-gray-400 leading-relaxed">
                         {language === 'sr'
-                          ? 'Star Schema, Snowflake Schema, Data Vault 2.0, Databricks/PySpark, S-TIM ICT DWH tokovi (20M+ redova) i ETL vežba.'
-                          : 'Star Schema, Snowflake Schema, Data Vault 2.0, Databricks/PySpark, S-TIM ICT DWH flows (20M+ rows), and ETL demo.'}
+                          ? 'Star Schema, Snowflake Schema, Data Vault 2.0, Databricks/PySpark, S-TIM ICT DWH i Data Mart tokovi i ETL vežba.'
+                          : 'Star Schema, Snowflake Schema, Data Vault 2.0, Databricks/PySpark, S-TIM ICT DWH & Data Mart flows, and ETL demo.'}
                       </p>
                     </div>
                     <div className="flex items-center text-[11px] font-semibold text-indigo-400 pt-2">

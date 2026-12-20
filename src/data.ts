@@ -102,11 +102,11 @@ export const projects: Project[] = [
     company: 'MD&Profy / S-TIM ICT',
     role: 'IT PM, EA/DA Architect & Strategic Advisor',
     period: '2012 - 2022',
-    description: 'EA i sistem planiranja za SMATSA-u, EA/DA arhitektura za SAP AG i banke, DWH tokovi (20M+ redova), Star/Snowflake Schema, Data Vault 2.0 i Odoo ERP.',
-    longDescription: 'U MD&Profy-ju sam za SMATSA-u vodio poslovnu i sistemsku analizu za velike sisteme planiranja, budžetiranja i upravljanja imovinom (Enterprise Architecture i reverzni inženjering procesa, bez DWH-a), dok sam za međunarodne klijente (SAP AG, ING Bank, AKBank, KKB, AHB) dizajnirao Enterprise i Data Architecture i unapređivao COBIT zrelost. Kroz S-TIM ICT sam vodio ERP/WMS/Odoo implementacije, gradio DWH ulazne tokove za fajlove od 20M+ redova (Data Martovi, Power BI, QlikView, Pentaho), radio ETL integracije (Informix, Oracle, MS SQL, PostgreSQL preko Talend, Kettle i SSIS) i savetovao UNDP i javni sektor.',
+    description: 'EA i sistem planiranja za SMATSA-u, EA/DA arhitektura za SAP AG i banke, DWH i Data Mart rešenja (Star/Snowflake Schema, Data Vault 2.0) i Odoo ERP.',
+    longDescription: 'U MD&Profy-ju sam za SMATSA-u vodio poslovnu i sistemsku analizu za velike sisteme planiranja, budžetiranja i upravljanja imovinom (Enterprise Architecture i reverzni inženjering procesa, bez DWH-a), dok sam za međunarodne klijente (SAP AG, ING Bank, AKBank, KKB, AHB) dizajnirao Enterprise i Data Architecture i unapređivao COBIT zrelost. Kroz S-TIM ICT sam vodio ERP/WMS/Odoo implementacije, dizajnirao DWH ulazne tokove velikog obima (Data Martovi, Power BI, QlikView, Pentaho), radio ETL integracije (Informix, Oracle, MS SQL, PostgreSQL preko Talend, Kettle i SSIS) i savetovao UNDP i javni sektor.',
     techStack: ['Enterprise Architecture', 'Data Architecture', 'Planning & Budgeting', 'DWH', 'Star Schema', 'Snowflake Schema', 'Data Vault 2.0', 'Odoo ERP', 'UML / BPMN', 'Oracle / PostgreSQL', 'Talend / SSIS / Kettle', 'COBIT / ITIL', 'ISO 27000'],
     metrics: [
-      { label: 'DWH obrada (S-TIM ICT)', value: '20M+ redova', icon: 'Database' },
+      { label: 'DWH modeliranje', value: 'Star Schema & Data Vault', icon: 'Database' },
       { label: 'EA & BA (SMATSA)', value: 'Planiranje & Imovina', icon: 'GraduationCap' },
       { label: 'ERP & Savetovanje', value: 'Odoo, WMS & UNDP', icon: 'Settings' }
     ],
@@ -145,6 +145,7 @@ export const showcaseProjects: ShowcaseProject[] = [
     githubUrl: 'https://github.com/gslavisam/Semantra',
     secondaryGithubUrl: 'https://github.com/gslavisam/semantra_ai',
     secondaryGithubLabel: 'semantra_ai',
+    liveUrl: 'https://semantra.ai.studio/',
     screenshotUrl: '/assets/aistudio/image_d568e10d.png',
     accent: 'emerald',
     highlightsSr: [
@@ -162,7 +163,7 @@ export const showcaseProjects: ShowcaseProject[] = [
     id: 'market-pulse',
     rank: 2,
     tier: 'flagship',
-    title: 'Market Pulse (f_crypto_pulse_ai & f_trade_ovw)',
+    title: 'Market Pulse AI (f_crypto_pulse_ai & f_trade_ovw)',
     subtitleSr: 'Tržišna analitika · Multi-Asset Signal & Forecast Platforma',
     subtitleEn: 'Market Analytics · Multi-Asset Signals & Trend Forecasting',
     descriptionSr: 'Kombinovani ekosistem za praćenje i analizu tržišta: Python platforma za više klasa imovine sa cenama uživo, tehničkim indikatorima, AI analizom i 7-dnevnim prognozama (f_crypto_pulse_ai), uz živi web kontrolni panel sa automatizovanom analizom signala (f_trade_ovw).',
@@ -172,7 +173,7 @@ export const showcaseProjects: ShowcaseProject[] = [
     githubUrl: 'https://github.com/gslavisam/f_crypto_pulse_ai',
     secondaryGithubUrl: 'https://github.com/gslavisam/f_trade_ovw',
     secondaryGithubLabel: 'f_trade_ovw',
-    liveUrl: 'https://ftradeovw.vercel.app',
+    liveUrl: 'https://ftradeovw.vercel.app/',
     accent: 'cyan',
     highlightsSr: [
       'Cene uživo, tehnički indikatori i automatizovana analiza signala',
@@ -184,8 +185,23 @@ export const showcaseProjects: ShowcaseProject[] = [
     ]
   },
   {
-    id: 'sah',
+    id: 'smartpm-studio',
     rank: 3,
+    tier: 'flagship',
+    title: 'SmartPM Studio',
+    subtitleSr: 'Kanban tabla sa autonomnim AI projekt menadžerom',
+    subtitleEn: 'Kanban Board with Autonomous AI Project Manager',
+    descriptionSr: 'Web aplikacija za upravljanje projektima koja kombinuje Kanban tablu sa AI asistencijom za planiranje, praćenje zadataka i pregled napretka.',
+    descriptionEn: 'Project management web application combining a Kanban board with AI-assisted planning, task tracking, and progress oversight.',
+    tech: ['TypeScript', 'Kanban', 'AI Project Management'],
+    language: 'TypeScript',
+    githubUrl: 'https://github.com/gslavisam/SmartPM_studio',
+    liveUrl: 'https://smartpm.ai.studio/',
+    accent: 'purple'
+  },
+  {
+    id: 'sah',
+    rank: 4,
     tier: 'featured',
     title: 'Šah',
     subtitleSr: 'Interaktivna šahovska aplikacija',
@@ -195,14 +211,14 @@ export const showcaseProjects: ShowcaseProject[] = [
     tech: ['TypeScript', 'Stockfish', 'Multi-Provider AI', 'Vercel'],
     language: 'TypeScript',
     githubUrl: 'https://github.com/gslavisam/sah',
-    liveUrl: 'https://sah-eta.vercel.app',
+    liveUrl: 'https://sah-eta.vercel.app/',
     accent: 'indigo'
   },
   {
     id: 'srbnews',
-    rank: 4,
+    rank: 5,
     tier: 'featured',
-    title: 'SerbianNews (srbnews)',
+    title: 'Serbian News (srbnews)',
     subtitleSr: 'RSS agregator srpskih novinskih agencija',
     subtitleEn: 'RSS Aggregator for Serbian News Agencies',
     descriptionSr: 'Agregacija RSS vesti srpskih novinskih agencija na jednom mestu, obogaćena podrškom za AI obradu (uključujući NVIDIA NIM provajdera).',
@@ -210,12 +226,12 @@ export const showcaseProjects: ShowcaseProject[] = [
     tech: ['TypeScript', 'RSS', 'NVIDIA NIM AI', 'Vercel'],
     language: 'TypeScript',
     githubUrl: 'https://github.com/gslavisam/srbnews',
-    liveUrl: 'https://srbnews.vercel.app',
+    liveUrl: 'https://srbnews.vercel.app/',
     accent: 'amber'
   },
   {
     id: 'nutriapp',
-    rank: 5,
+    rank: 6,
     tier: 'featured',
     title: 'NutriApp',
     subtitleSr: 'Pametni planer ishrane i asistent za recepte',
@@ -225,14 +241,14 @@ export const showcaseProjects: ShowcaseProject[] = [
     tech: ['TypeScript', 'Serverless API', 'AI Models', 'Vercel'],
     language: 'TypeScript',
     githubUrl: 'https://github.com/gslavisam/NutriApp',
-    liveUrl: 'https://nutri-zdravo.vercel.app',
+    liveUrl: 'https://nutri-zdravo.vercel.app/',
     accent: 'emerald'
   },
   {
     id: 'rubikscube',
-    rank: 6,
+    rank: 7,
     tier: 'featured',
-    title: "Rubik's Cube",
+    title: 'Rubikova kocka',
     subtitleSr: 'Interaktivna Rubikova kocka',
     subtitleEn: "Interactive Rubik's Cube",
     descriptionSr: 'Interaktivna web verzija Rubikove kocke sa preglednim prikazom JSON stanja kocke i direktnom kontrolom poteza.',
@@ -240,13 +256,28 @@ export const showcaseProjects: ShowcaseProject[] = [
     tech: ['HTML', 'JavaScript', 'State Visualization', 'Vercel'],
     language: 'HTML',
     githubUrl: 'https://github.com/gslavisam/Rubik-s-Cube',
-    liveUrl: 'https://rubikova.vercel.app',
+    liveUrl: 'https://rubikova.vercel.app/',
     accent: 'rose'
+  },
+  {
+    id: 'cv-online',
+    rank: 8,
+    tier: 'featured',
+    title: 'Online CV (cvPortfolio)',
+    subtitleSr: 'Zvanični digitalni CV',
+    subtitleEn: 'Official Online CV',
+    descriptionSr: 'Zvanična web verzija radne biografije i portfolija objavljena na Vercel-u.',
+    descriptionEn: 'Official web version of Slaviša’s resume and digital CV deployed on Vercel.',
+    tech: ['TypeScript', 'Vercel'],
+    language: 'TypeScript',
+    githubUrl: 'https://github.com/gslavisam/cvPortfolio',
+    liveUrl: 'https://cv-slavisam.vercel.app/',
+    accent: 'cyan'
   },
   // More notable repos from GitHub screenshot
   {
     id: 'ai-uc-pmo-toolkit',
-    rank: 7,
+    rank: 9,
     tier: 'more',
     title: 'ai-uc-pmo-toolkit',
     subtitleSr: 'PMO & BA automatizacija',
@@ -260,7 +291,7 @@ export const showcaseProjects: ShowcaseProject[] = [
   },
   {
     id: 'b2b-systems-analyst-toolkit',
-    rank: 8,
+    rank: 10,
     tier: 'more',
     title: 'b2b-systems-analyst-toolkit',
     subtitleSr: 'BA automatizacija',
@@ -274,7 +305,7 @@ export const showcaseProjects: ShowcaseProject[] = [
   },
   {
     id: 'ai-ba-smb',
-    rank: 9,
+    rank: 11,
     tier: 'more',
     title: 'ai-ba-smb',
     subtitleSr: 'Deterministička analiza prodaje i zaliha',
@@ -287,22 +318,8 @@ export const showcaseProjects: ShowcaseProject[] = [
     accent: 'emerald'
   },
   {
-    id: 'smartpm-studio',
-    rank: 10,
-    tier: 'more',
-    title: 'SmartPM_studio',
-    subtitleSr: 'Kanban sa autonomnim AI PM-om',
-    subtitleEn: 'Kanban with AI Project Manager',
-    descriptionSr: 'Kanban tabla proširena autonomnim AI projekt menadžerom za pomoć pri planiranju i praćenju zadataka.',
-    descriptionEn: 'Kanban board with an autonomous AI project manager workflow.',
-    tech: ['TypeScript', 'Kanban', 'AI Agents'],
-    language: 'TypeScript',
-    githubUrl: 'https://github.com/gslavisam/SmartPM_studio',
-    accent: 'purple'
-  },
-  {
     id: 'rth-analyzer',
-    rank: 11,
+    rank: 12,
     tier: 'more',
     title: 'RTH-Analyzer',
     subtitleSr: 'Analiza Regular Trading Hours podataka',
@@ -317,7 +334,7 @@ export const showcaseProjects: ShowcaseProject[] = [
   },
   {
     id: 'financial-agent',
-    rank: 12,
+    rank: 13,
     tier: 'more',
     title: 'financial_agent',
     subtitleSr: 'Agregacija tržišnih podataka',
@@ -331,7 +348,7 @@ export const showcaseProjects: ShowcaseProject[] = [
   },
   {
     id: 'harmonix-ai',
-    rank: 13,
+    rank: 14,
     tier: 'more',
     title: 'Harmonix_AI',
     subtitleSr: 'AI asistent za harmoniju',
@@ -345,7 +362,7 @@ export const showcaseProjects: ShowcaseProject[] = [
   },
   {
     id: 'kickoff3d',
-    rank: 14,
+    rank: 15,
     tier: 'more',
     title: 'KickOff3D',
     subtitleSr: '3D web projekat',
@@ -360,7 +377,7 @@ export const showcaseProjects: ShowcaseProject[] = [
   },
   {
     id: 'affiliatehub',
-    rank: 15,
+    rank: 16,
     tier: 'more',
     title: 'affiliatehub',
     subtitleSr: 'Responsive affiliate web aplikacija',
@@ -471,13 +488,13 @@ export const experienceHistory: ExperienceItem[] = [
     pillar: 'integration',
     bulletsSr: [
       'Samostalno vođenje celokupnog ciklusa ERP, WMS i Odoo implementacija za državne organe i korporacije (Core Distribution, Beohemija).',
-      'DWH ulazni tokovi za fajlove od 20M+ redova; izrada Data Martova i izveštavanja u Power BI, QlikView i Pentaho.',
+      'Projektovanje DWH ulaznih tokova velikog obima; izrada Data Martova i izveštavanja u Power BI, QlikView i Pentaho.',
       'Integracija podataka (Informix, Oracle, MS SQL, PostgreSQL) pomoću Talend, Kettle i SSIS alata.',
       'Strateško savetovanje za UNDP i javni sektor (ISO 27000, ITIL, COBIT) i specifikacija operativno-analitičkog podsistema za Poresku policiju.'
     ],
     bulletsEn: [
       'Independently led full-cycle ERP, WMS, and Odoo implementations for government ministries and corporations (Core Distribution, Beohemija).',
-      'Designed DWH input flows for 20M+ row files; built Data Marts and reporting in Power BI, QlikView, and Pentaho.',
+      'Designed high-volume DWH input flows; built Data Marts and reporting in Power BI, QlikView, and Pentaho.',
       'Consolidated data across Informix, Oracle, MS SQL, and PostgreSQL using Talend, Kettle, and SSIS.',
       'Advised UNDP and public-sector clients on IT strategy and security (ISO 27000, ITIL, COBIT); specified the Tax Police Operational Analysis sub-system.'
     ]
@@ -519,7 +536,7 @@ export const initialTimelineSteps: TimelineStep[] = [
       '🔍 Profil: Slaviša Milinković (smilinkovic@outlook.com | gslavisam@gmail.com)',
       '👉 Obrazovanje: M.Sc. industrijskog inženjerstva, Mašinski fakultet Beograd (1993–1999)',
       '👉 Ranije uloge: ZPB (2000–2002), Jasmin (2002–2004), Centroproizvod (2004–2010), Centro-Štampa (2010–2012)',
-      '👉 S-TIM ICT (2012–2022): ERP, WMS, Odoo, DWH (20M+ redova), UNDP, Poreska policija',
+      '👉 S-TIM ICT (2012–2022): ERP, WMS, Odoo, DWH & Data Martovi, UNDP, Poreska policija',
       '👉 MD&Profy (2015–2018): EA & DA za SAP AG, ING Bank, AKBank, KKB, AHB',
       '👉 MD&Profy (2018–2021): SMATSA — EA i sistemi planiranja i budžetiranja',
       '🟢 Trenutna uloga: Senior Business Analyst u Magna International (2021–Danas)'
@@ -528,7 +545,7 @@ export const initialTimelineSteps: TimelineStep[] = [
       '🔍 Profile: Slaviša Milinković (smilinkovic@outlook.com | gslavisam@gmail.com)',
       '👉 Education: M.Sc. in Industrial Engineering, Faculty of Mechanical Engineering Belgrade (1993–1999)',
       '👉 Earlier roles: ZPB (2000–2002), Jasmin (2002–2004), Centroproizvod (2004–2010), Centro-Štampa (2010–2012)',
-      '👉 S-TIM ICT (2012–2022): ERP, WMS, Odoo, DWH (20M+ rows), UNDP, Tax Police',
+      '👉 S-TIM ICT (2012–2022): ERP, WMS, Odoo, DWH & Data Marts, UNDP, Tax Police',
       '👉 MD&Profy (2015–2018): EA & DA for SAP AG, ING Bank, AKBank, KKB, AHB',
       '👉 MD&Profy (2018–2021): SMATSA — EA, Planning & Budgeting and Asset Management',
       '🟢 Current role: Senior Business Analyst at Magna International (2021–Present)'
@@ -593,30 +610,32 @@ export const initialTimelineSteps: TimelineStep[] = [
   },
   {
     id: 4,
-    title: 'Objavljeni projekti (GitHub & Vercel)',
-    titleEn: 'Published Projects (GitHub & Vercel)',
+    title: 'Objavljeni projekti (Live & GitHub)',
+    titleEn: 'Published Projects (Live & GitHub)',
     status: 'running',
     actionType: 'render',
     description: '18 GitHub repozitorijuma i aktivne live aplikacije.',
     descriptionEn: '18 GitHub repositories and live deployed applications.',
     timestamp: '08:12:28',
     outputLog: [
-      '🥇 #1 Semantra (gslavisam/Semantra & semantra_ai) — V1.3 Workbench',
-      '🥈 #2 Market Pulse (f_crypto_pulse_ai & f_trade_ovw) — ftradeovw.vercel.app',
-      '🥉 #3 Šah (sah) — sah-eta.vercel.app',
-      '📰 #4 SerbianNews (srbnews) — srbnews.vercel.app',
-      '🥗 #5 NutriApp — nutri-zdravo.vercel.app',
-      '🧩 #6 Rubik\'s Cube (Rubik-s-Cube) — rubikova.vercel.app',
-      '🔗 + ai-uc-pmo-toolkit, b2b-systems-analyst-toolkit, ai-ba-smb, SmartPM_studio, RTH-Analyzer...'
+      '🥇 Semantra — semantra.ai.studio',
+      '🥈 Market Pulse AI (f_crypto_pulse_ai & f_trade_ovw) — ftradeovw.vercel.app',
+      '🥉 SmartPM Studio — smartpm.ai.studio',
+      '📄 Online CV — cv-slavisam.vercel.app',
+      '♟️ Šah — sah-eta.vercel.app',
+      '📰 Serbian News — srbnews.vercel.app',
+      '🥗 NutriApp — nutri-zdravo.vercel.app',
+      '🧩 Rubikova kocka — rubikova.vercel.app'
     ],
     outputLogEn: [
-      '🥇 #1 Semantra (gslavisam/Semantra & semantra_ai) — V1.3 Workbench',
-      '🥈 #2 Market Pulse (f_crypto_pulse_ai & f_trade_ovw) — ftradeovw.vercel.app',
-      '🥉 #3 Chess / Šah (sah) — sah-eta.vercel.app',
-      '📰 #4 SerbianNews (srbnews) — srbnews.vercel.app',
-      '🥗 #5 NutriApp — nutri-zdravo.vercel.app',
-      '🧩 #6 Rubik\'s Cube (Rubik-s-Cube) — rubikova.vercel.app',
-      '🔗 + ai-uc-pmo-toolkit, b2b-systems-analyst-toolkit, ai-ba-smb, SmartPM_studio, RTH-Analyzer...'
+      '🥇 Semantra — semantra.ai.studio',
+      '🥈 Market Pulse AI (f_crypto_pulse_ai & f_trade_ovw) — ftradeovw.vercel.app',
+      '🥉 SmartPM Studio — smartpm.ai.studio',
+      '📄 Online CV — cv-slavisam.vercel.app',
+      '♟️ Chess (Šah) — sah-eta.vercel.app',
+      '📰 Serbian News — srbnews.vercel.app',
+      '🥗 NutriApp — nutri-zdravo.vercel.app',
+      '🧩 Rubik’s Cube — rubikova.vercel.app'
     ]
   }
 ];

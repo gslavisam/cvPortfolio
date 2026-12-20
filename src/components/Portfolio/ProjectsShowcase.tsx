@@ -87,8 +87,8 @@ export default function ProjectsShowcase({ language, onOpenSemantra }: ProjectsS
           </h2>
           <p className="text-xs sm:text-sm text-gray-400 max-w-2xl leading-relaxed">
             {language === 'sr'
-              ? 'Poređano po prioritetu: Semantra kao glavni proizvod, Market Pulse (f_crypto_pulse_ai & f_trade_ovw), zatim Šah, SerbianNews, NutriApp, Rubik’s Cube i ostali BA/AI alati.'
-              : 'Ordered by priority: Semantra as the flagship product, Market Pulse (f_crypto_pulse_ai & f_trade_ovw), followed by Chess (Šah), SerbianNews, NutriApp, Rubik’s Cube, and additional BA/AI toolkits.'}
+              ? 'Proverene live aplikacije i repozitorijumi: Semantra, Market Pulse AI i SmartPM Studio, zatim Šah, Serbian News, NutriApp, Rubikova kocka, Online CV i dodatni BA/AI alati.'
+              : 'Verified live applications and repositories: Semantra, Market Pulse AI, and SmartPM Studio, followed by Chess (Šah), Serbian News, NutriApp, Rubik’s Cube, Online CV, and additional BA/AI toolkits.'}
           </p>
         </div>
 
@@ -108,7 +108,7 @@ export default function ProjectsShowcase({ language, onOpenSemantra }: ProjectsS
       <div className="space-y-4">
         <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
           <Sparkles className="w-4 h-4" />
-          <span>{language === 'sr' ? 'Prioritet #1 i #2 — Glavni projekti' : 'Priority #1 & #2 — Flagship Projects'}</span>
+          <span>{language === 'sr' ? 'Glavni projekti (#1 – #3)' : 'Flagship Projects (#1 – #3)'}</span>
         </div>
 
         <div className="space-y-5">
@@ -239,7 +239,7 @@ export default function ProjectsShowcase({ language, onOpenSemantra }: ProjectsS
       <div className="space-y-4">
         <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-indigo-400">
           <Globe className="w-4 h-4" />
-          <span>{language === 'sr' ? 'Odabrane live aplikacije (#3 – #6)' : 'Featured Live Apps (#3 – #6)'}</span>
+          <span>{language === 'sr' ? 'Odabrane live aplikacije (#4 – #8)' : 'Featured Live Apps (#4 – #8)'}</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

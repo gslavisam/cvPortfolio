@@ -128,6 +128,15 @@ export default function MainBio({ language, onNavigateTab }: MainBioProps) {
                 <span>GitHub (18 repos)</span>
                 <ExternalLink className="w-3 h-3" />
               </a>
+              <a
+                href="https://cv-slavisam.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 hover:bg-cyan-500/20 hover:text-white text-xs transition-all"
+              >
+                <span>{language === 'sr' ? 'Online CV' : 'Online CV'}</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
             </div>
           </div>
         </div>
@@ -150,11 +159,11 @@ export default function MainBio({ language, onNavigateTab }: MainBioProps) {
               </p>
             </div>
             <div className="p-3 rounded-xl bg-black/40 border border-white/5 space-y-0.5">
-              <span className="text-lg font-bold text-cyan-400 font-mono">20M+</span>
-              <p className="text-[10px] text-gray-400">{language === 'sr' ? 'Redova u DWH tokovima (S-TIM ICT)' : 'Rows in DWH flows (S-TIM ICT)'}</p>
+              <span className="text-lg font-bold text-cyan-400 font-mono">MDM & DWH</span>
+              <p className="text-[10px] text-gray-400">{language === 'sr' ? 'Kanonska i dimenzionalna arhitektura' : 'Canonical & dimensional architecture'}</p>
             </div>
             <div className="p-3 rounded-xl bg-black/40 border border-white/5 space-y-0.5">
-              <span className="text-lg font-bold text-emerald-400 font-mono">18 / 9+</span>
+              <span className="text-lg font-bold text-emerald-400 font-mono">18 / 11</span>
               <p className="text-[10px] text-gray-400">{language === 'sr' ? 'GitHub repoa / live aplikacija' : 'GitHub repos / live apps'}</p>
             </div>
           </div>
@@ -423,7 +432,7 @@ export default function MainBio({ language, onNavigateTab }: MainBioProps) {
                 </li>
                 <li className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-3 h-3 text-emerald-400 shrink-0" />
-                  <span>{language === 'sr' ? 'Market Pulse, Šah, SerbianNews, NutriApp' : 'Market Pulse, Chess, SerbianNews, NutriApp'}</span>
+                  <span>{language === 'sr' ? 'Market Pulse AI, SmartPM Studio, Šah, Serbian News, NutriApp' : 'Market Pulse AI, SmartPM Studio, Chess, Serbian News, NutriApp'}</span>
                 </li>
               </ul>
             </div>

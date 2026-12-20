@@ -476,7 +476,16 @@ export default function SemantraWidget({ language }: SemantraWidgetProps) {
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href="https://semantra.ai.studio/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors"
+            >
+              <span>semantra.ai.studio</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
             <a
               href="https://github.com/gslavisam/Semantra"
               target="_blank"

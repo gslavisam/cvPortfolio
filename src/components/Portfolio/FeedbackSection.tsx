@@ -232,6 +232,77 @@ export default function FeedbackSection({ language }: FeedbackSectionProps) {
               <ExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover:text-indigo-400 transition-colors mr-1" />
             </a>
 
+            {/* Online CV */}
+            <a
+              href="https://cv-slavisam.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 p-3 rounded-xl bg-[#030303] border border-white/10 hover:border-indigo-400/40 hover:bg-white/5 transition-all text-xs font-medium text-gray-300 hover:text-white group cursor-pointer"
+            >
+              <div className="p-2 rounded-lg bg-indigo-500/10 text-indigo-400 group-hover:bg-indigo-500/20 transition-colors">
+                <Globe className="w-4 h-4" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-semibold text-white truncate">
+                  {language === 'sr' ? 'Online CV' : 'Online CV'}
+                </p>
+                <p className="text-[10px] text-gray-400 truncate">cv-slavisam.vercel.app</p>
+              </div>
+              <ExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover:text-indigo-400 transition-colors mr-1" />
+            </a>
+
+            {/* Live Projects Shortcut */}
+            <a
+              href="https://semantra.ai.studio/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 p-3 rounded-xl bg-[#030303] border border-emerald-500/25 hover:border-emerald-400/50 hover:bg-white/5 transition-all text-xs font-medium text-gray-300 hover:text-white group cursor-pointer"
+            >
+              <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 group-hover:bg-emerald-500/20 transition-colors">
+                <Globe className="w-4 h-4" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-semibold text-white truncate">Semantra — Live</p>
+                <p className="text-[10px] text-gray-400 truncate">semantra.ai.studio</p>
+              </div>
+              <ExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover:text-emerald-400 transition-colors mr-1" />
+            </a>
+
+            <a
+              href="https://smartpm.ai.studio/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 p-3 rounded-xl bg-[#030303] border border-white/10 hover:border-purple-400/40 hover:bg-white/5 transition-all text-xs font-medium text-gray-300 hover:text-white group cursor-pointer"
+            >
+              <div className="p-2 rounded-lg bg-purple-500/10 text-purple-400 group-hover:bg-purple-500/20 transition-colors">
+                <Globe className="w-4 h-4" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-semibold text-white truncate">SmartPM Studio — Live</p>
+                <p className="text-[10px] text-gray-400 truncate">smartpm.ai.studio</p>
+              </div>
+              <ExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover:text-purple-400 transition-colors mr-1" />
+            </a>
+
+            {/* Live Market Pulse AI shortcut */}
+            <a
+              href="https://ftradeovw.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 p-3 rounded-xl bg-[#030303] border border-white/10 hover:border-cyan-500/35 hover:bg-white/5 transition-all text-xs font-medium text-gray-300 hover:text-white group cursor-pointer"
+            >
+              <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-400 group-hover:bg-cyan-500/20 transition-colors">
+                <Globe className="w-4 h-4" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-semibold text-white truncate">
+                  {language === 'sr' ? 'Market Pulse AI — Live' : 'Market Pulse AI — Live'}
+                </p>
+                <p className="text-[10px] text-gray-400 truncate">ftradeovw.vercel.app</p>
+              </div>
+              <ExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover:text-cyan-400 transition-colors mr-1" />
+            </a>
+
             {/* GitHub */}
             <a
               href={systemProfile.githubUrl}
@@ -250,29 +321,10 @@ export default function FeedbackSection({ language }: FeedbackSectionProps) {
                     : 'View GitHub Repositories (18 projects)'}
                 </p>
                 <p className="text-[10px] text-gray-400 truncate">
-                  Semantra, Market Pulse, Šah, SerbianNews, NutriApp, Rubik’s Cube...
+                  Semantra, Market Pulse AI, SmartPM Studio, Šah, Serbian News, NutriApp, Rubikova kocka
                 </p>
               </div>
               <ExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover:text-emerald-400 transition-colors mr-1" />
-            </a>
-
-            {/* Live Market Pulse shortcut */}
-            <a
-              href="https://ftradeovw.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 p-3 rounded-xl bg-[#030303] border border-white/10 hover:border-cyan-500/35 hover:bg-white/5 transition-all text-xs font-medium text-gray-300 hover:text-white group cursor-pointer"
-            >
-              <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-400 group-hover:bg-cyan-500/20 transition-colors">
-                <Globe className="w-4 h-4" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="font-semibold text-white truncate">
-                  {language === 'sr' ? 'Market Pulse — Live kontrolni panel' : 'Market Pulse — Live Dashboard'}
-                </p>
-                <p className="text-[10px] text-gray-400 truncate">ftradeovw.vercel.app</p>
-              </div>
-              <ExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover:text-cyan-400 transition-colors mr-1" />
             </a>
 
             {/* LinkedIn */}

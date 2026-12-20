@@ -145,7 +145,7 @@ export default function DigiKlinciWidget({ language }: DigiKlinciWidgetProps) {
       } else if (cmd.type === 'COLLECT') {
         if (currentPos.r === targetWarehousePos.r && currentPos.c === targetWarehousePos.c) {
           setPipelineSuccess(true);
-          setPipelineMessage(language === 'sr' ? 'Uspeh! Podaci su uspešno transformisani i skladišteni u DWH (20M+ redova)! 🏆' : 'Success! Data was beautifully loaded and merged into target DWH (20M+ records)! 🏆');
+          setPipelineMessage(language === 'sr' ? 'Uspeh! Podaci su uspešno transformisani i učitani u ciljno DWH skladište.' : 'Success! Data was successfully transformed and loaded into the target DWH.');
           setIsPlaying(false);
           setCurrentExecutingIndex(null);
           return;
@@ -194,8 +194,8 @@ export default function DigiKlinciWidget({ language }: DigiKlinciWidgetProps) {
         </div>
         <p className="text-sm text-gray-300 font-sans leading-relaxed">
           {language === 'sr'
-            ? 'Kroz S-TIM ICT projektovani su DWH ulazni tokovi za fajlove od 20M+ redova, Data Martovi (Power BI, QlikView, Pentaho) i Odoo/WMS implementacije. U MD&Profy-ju za SAP AG i banke rađena je Enterprise i Data arhitektura, dok je za SMATSA-u rađen EA projekat i sistemi planiranja/budžetiranja (bez DWH-a).'
-            : 'At S-TIM ICT, DWH input flows for 20M+ row files, Data Marts (Power BI, QlikView, Pentaho), and Odoo/WMS rollouts were delivered. At MD&Profy, EA/DA architecture was built for SAP AG and banks, while SMATSA focused on EA, Planning & Budgeting, and Asset Management (non-DWH).'}
+            ? 'Kroz S-TIM ICT projektovani su DWH ulazni tokovi velikog obima, Data Martovi (Power BI, QlikView, Pentaho) i Odoo/WMS implementacije. U MD&Profy-ju za SAP AG i banke rađena je Enterprise i Data arhitektura, dok je za SMATSA-u rađen EA projekat i sistemi planiranja/budžetiranja (bez DWH-a).'
+            : 'At S-TIM ICT, high-volume DWH input flows, Data Marts (Power BI, QlikView, Pentaho), and Odoo/WMS rollouts were delivered. At MD&Profy, EA/DA architecture was built for SAP AG and banks, while SMATSA focused on EA, Planning & Budgeting, and Asset Management (non-DWH).'}
         </p>
 
         {/* Architecture Pillars */}
