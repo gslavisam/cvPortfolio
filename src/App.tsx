@@ -18,6 +18,7 @@ import {
   FileText,
   ExternalLink
 } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 import Sidebar from './components/PerplexityComputer/Sidebar';
 import Timeline from './components/PerplexityComputer/Timeline';
 import ConsoleLogs from './components/PerplexityComputer/ConsoleLogs';
@@ -491,6 +492,7 @@ export default function App() {
           </span>
         </footer>
       </div>
+      <Analytics />
     </div>
   );
 }
